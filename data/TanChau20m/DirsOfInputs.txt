@@ -1,0 +1,13 @@
+topography Inputs/TanChau20m/bandodosau.txt
+visco_map Inputs/TanChau20m/bandohsnhotroiA.txt
+roughness_map Inputs/TanChau20m/bandohsnham.txt 
+friction_map Inputs/TanChau20m/bandoFw.txt
+boundary_type Inputs/TanChau20m/boundary_type.txt
+up Inputs/TanChau20m/bientren.txt
+down Inputs/TanChau20m/bienduoi.txt
+left Inputs/TanChau20m/bientrai.txt
+right Inputs/TanChau20m/bienphai.txt
+CC_u Inputs/TanChau20m/FS_bientren.txt
+CC_d Inputs/TanChau20m/FS_bienduoi.txt
+CC_l Inputs/TanChau20m/FS_bientrai.txt
+CC_r Inputs/TanChau20m/FS_bienphai.txt
