@@ -41,6 +41,15 @@ app = dash.Dash()
 app.layout = html.Div([
     dcc.Tabs(id='tabs-example', value='tab-1', children=[
         dcc.Tab(label='Data', value='tab-1', children=[
+            html.Label("Choose input data"),
+            dcc.Dropdown(
+                id='dropdown-1',
+                options = [
+                    {'label': 'Choose one', 'value': 'nan_map'},
+                    {'label': 'Topological map', 'value': 'topo_map'},
+                    {'label': 'Roughness map', 'value': 'roughness_map'},
+                ],
+            ),
             html.H1("Topological map"),
             dcc.Graph(figure=fig_map_topo, style={"width": "25%", "display": "inline-block"}),
             html.H1("Roughness map"),
@@ -49,6 +58,22 @@ app.layout = html.Div([
         dcc.Tab(label='Parameters', value='tab-2'),
         dcc.Tab(label='Run', value='tab-3'),
         dcc.Tab(label='Tools', value='tab-4'),
+
+        dcc.Tab(label='Debug', value='tab-5', children=[
+            html.Label("Choose input data"),
+            dcc.Dropdown(
+                id='dropdown-0',
+                options = [
+                    {'label': 'Choose one', 'value': 'nan_map'},
+                    {'label': 'Topological map', 'value': 'topo_map'},
+                    {'label': 'Roughness map', 'value': 'roughness_map'},
+                ],
+            ),
+            html.H1("Topological map"),
+            dcc.Graph(figure=fig_map_topo, style={"width": "25%", "display": "inline-block"}),
+            html.H1("Roughness map"),
+            dcc.Graph(figure=fig_map_roughness, style={"width": "25%", "display": "inline-block"}),
+        ]),
     ]),
 
     
