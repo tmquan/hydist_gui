@@ -3,6 +3,9 @@ import dash
 import dash_html_components as html
 import dash_core_components as dcc
 from dash.dependencies import Input, Output
+from dash.dependencies import Input, Output
+import plotly.graph_objs as go
+import time
 
 import os
 import numpy as np
@@ -62,22 +65,52 @@ app.layout = html.Div([
         dcc.Tab(label='Debug', value='tab-5', children=[
             html.Label("Choose input data"),
             dcc.Dropdown(
-                id='dropdown-0',
+                id='demo-dropdown',
+                options=[
+                    {'label': 'New York City', 'value': 'NYC'},
+                    {'label': 'Montreal', 'value': 'MTL'},
+                    {'label': 'San Francisco', 'value': 'SF'}
+                ],
+                value='NYC'
+            ),
+            html.Div(id='dd-output-container'),
+
+            dcc.Dropdown(
+                id='dropdown-db',
                 options = [
                     {'label': 'Choose one', 'value': 'nan_map'},
                     {'label': 'Topological map', 'value': 'topo_map'},
                     {'label': 'Roughness map', 'value': 'roughness_map'},
                 ],
+                value = 'topo_map'
             ),
-            html.H1("Topological map"),
-            dcc.Graph(figure=fig_map_topo, style={"width": "25%", "display": "inline-block"}),
-            html.H1("Roughness map"),
-            dcc.Graph(figure=fig_map_roughness, style={"width": "25%", "display": "inline-block"}),
+            # html.H1("Topological map"),
+            # dcc.Graph(figure=fig_map_topo, style={"width": "25%", "display": "inline-block"}),
+            html.Div(id='dd-output-figure'),
+            dcc.Graph(id='dd-figure', 
+                # figure=go.Figure(), 
+                style={"width": "25%", "display": "inline-block"}
+                ),
         ]),
     ]),
-
-    
 ])
+
+@app.callback(
+    dash.dependencies.Output('dd-output-figure', 'children'),
+    [dash.dependencies.Input('dropdown-db', 'value')])
+def update_output(value):
+    return 'You have selected "{}"'.format(value)
+
+@app.callback(
+    dash.dependencies.Output('dd-figure', 'figure'),
+    [dash.dependencies.Input('dropdown-db', 'value')])
+def update_figure(value):
+    if value=='topo_map':
+        return fig_map_topo
+    if value=='roughness_map':
+        return fig_map_roughness
+
+
 
 # Turn off reloader if inside Jupyter
 app.run_server(use_reloader=True)
