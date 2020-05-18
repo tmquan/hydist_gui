@@ -6,7 +6,7 @@ from dash.dependencies import Input, Output
 
 import os
 import numpy as np
-data_dir = 'data/TanChau20m/'
+data_dir = 'data/TanChau10m/'
 
 
 def parse_txt(filename, filetype='matrix'):
