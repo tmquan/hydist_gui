@@ -1,10 +1,51 @@
 import streamlit as st
-
+import numpy as np
+import plotly_express as px
 # not used as originally intended to be render on the page itself, but not able to do so.
 # with open("website/assets/overall_100_topics_enhanced.html", 'r') as f:
 #     html_string = f.read()
+
+def parse_txt(filename, filetype='matrix'):
+    if filetype == 'matrix':
+        mat = np.loadtxt(filename)
+        mat = np.transpose(mat)
+        mat = np.flip(mat, 1)
+        mat = np.pad(mat, ((1, 2), (1, 2)), 'edge')
+        print(filename, mat.shape)
+        return mat
+    elif filetype == 'boundary':
+        array = np.transpose(np.loadtxt(filename))
+        return array
 
 
 def write():
     st.title("Data page")
     # st.image("website/assets/logo.png", use_column_width=True)
+
+    if st.checkbox('Topological Map'):
+        st.subheader("Topological Map")
+        dat_topo = st.file_uploader("Upload Topological Map", type="txt")
+        if dat_topo:
+            # Process you file here
+            map_topo = parse_txt(dat_topo, filetype='matrix')
+            print(map_topo.shape)
+            fig_map_topo = px.imshow(np.transpose(map_topo),
+                                     color_continuous_scale='Blues',
+                                     origin='lower',
+                                     width=500)
+            st.plotly_chart(fig_map_topo)
+
+
+
+    if st.checkbox('Roughness Map'):
+        st.subheader("Roughness Map")
+        dat_roughness = st.file_uploader("Upload Roughness Map", type="txt")
+        if dat_roughness:
+            # Process you file here
+            map_roughness = parse_txt(dat_roughness, filetype='matrix')
+            print(map_roughness.shape)
+            fig_map_roughness = px.imshow(np.transpose(map_roughness),
+                                     color_continuous_scale='Purples_r',
+                                     origin='lower',
+                                     width=500)
+            st.plotly_chart(fig_map_roughness)
