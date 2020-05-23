@@ -49,3 +49,15 @@ def write():
                                      origin='lower',
                                      width=500)
             st.plotly_chart(fig_map_roughness)
+
+    if st.checkbox('Viscosity Map'):
+        st.subheader('Viscosity Map')
+        dat_viscosity = st.file_uploader("Upload Viscosity Map",type="txt")
+        if dat_viscosity:
+            map_viscosity = parse_txt(dat_viscosity,filetype='matrix')
+            print(map_viscosity.shape)
+            fig_map_viscosity = px.imshow(np.transpose(map_viscosity),
+                                    color_continuous_scale='Blues',
+                                    origin='lower',
+                                    width=500)
+            st.plotly_chart(fig_map_viscosity)
