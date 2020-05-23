@@ -80,11 +80,11 @@ def write():
         dat_upbndry = st.file_uploader("Upload Upper Boundary",type='txt')
         if dat_upbndry:
             upbndry = parse_txt(dat_upbndry,filetype='boundary') 
-
-        if st.selectbox('Boundary Type: ',('Z','Q')):
-            option_up = st.selectbox('Boundary Type: ',('Z','Q'))
+            print(  upbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            option_up = st.selectbox("Boundary Type: ",('Z','Q'))
             st.write(option_up)
-            fig_upbndry=go.Figure(data=go.Scatter(x=np.arrange(lens(dat_upbndry)),y=dat_bndry ))
+            fig_upbndry=go.Figure(data=go.Scatter(x=np.arange(upbndry.shape[0]),y=upbndry))
             st.plotly_chart(fig_upbndry)
         
         
