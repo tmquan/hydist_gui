@@ -82,6 +82,7 @@ def write():
             upbndry = parse_txt(dat_upbndry,filetype='boundary') 
 
     if st.selectbox('Boundary Type: ',('Z','Q')):
+        pass
         #option_up = st.selectbox('Boundary Type: ',('Z','Q'))
         #st.write(option_up)
         #fig_upbndry=go.Figure(data=go.Scatter(x=np.arrange(lens(dat_upbndry)),y=dat_bndry ))
