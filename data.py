@@ -61,3 +61,28 @@ def write():
                                     origin='lower',
                                     width=500)
             st.plotly_chart(fig_map_viscosity)
+
+    #if st.checkbox('Fw Map'):
+    #    st.subheader("Fw Map")
+    #    dat_fw = st.file_uploader("Upload Fw Map",type='txt')
+    #    if dat_fw:
+    #        map_fw = parse_txt(dat_fw, filetype='matrix')
+    #        print(map_fw.shape)
+    #        fig_map_fw = px.imshow(np.transpose(map_fw),
+    ##                                color_continuous_scale='Blues',
+     #                               origin='lower',
+     #                               width=500)
+     #       st.plotly_chart(fig_map_fw)
+
+    if st.checkbox('Upper Boundary'):
+        st.subheader("Upper Boundary")
+        dat_upbndry = st.file_uploader("Upload Upper Boundary",type='txt')
+        #if dat_upbndry:
+        #    upbndry = parse_txt(dat_upbndry,filetype='boundary') 
+        #    if st.selectbox('Boundary Type: ',('Z','Q')):
+        #        option_up = st.selectbox('Boundary Type: ',('Z','Q'))
+        #        st.write(option_up)
+                #fig_upbndry=px.line([upbndry])            )
+        #        st.plotly_chart(fig_upbndry)
+        
+        

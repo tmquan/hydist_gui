@@ -18,7 +18,7 @@ def main():
     selection = st.sidebar.radio("Go to", list(PAGES.keys()))
     page = PAGES[selection]
 
-    with st.spinner(f"Loading Page ..."):
+    with st.spinner("Loading Page ..."):
         page.write()  # each page has a write function
 
 
