@@ -77,14 +77,49 @@ def write():
 
     if st.checkbox('Upper Boundary'):
         st.subheader("Upper Boundary")
-        dat_upbndry = st.file_uploader("Upload Upper Boundary",type='txt')
+        dat_upbndry = st.file_uploader("Upload Upper Boundary", type='txt')
         if dat_upbndry:
-            upbndry = parse_txt(dat_upbndry,filetype='boundary') 
+            upbndry = parse_txt(dat_upbndry, filetype='boundary') 
             print(  upbndry.shape )
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            option_up = st.selectbox("Boundary Type: ",('Z','Q'))
+            option_up = st.selectbox("UP Boundary Type: ",('Z','Q'))
             st.write(option_up)
-            fig_upbndry=go.Figure(data=go.Scatter(x=np.arange(upbndry.shape[0]),y=upbndry))
+            fig_upbndry=go.Figure(data=go.Scatter(x=np.arange(upbndry.shape[0]), y=upbndry))
             st.plotly_chart(fig_upbndry)
         
-        
+    if st.checkbox('Bottom Boundary'):
+        st.subheader("Bottom Boundary")
+        dat_botbndry = st.file_uploader("Upload Bottom Boundary", type='txt')
+        if dat_botbndry:
+            botbndry = parse_txt(dat_botbndry,filetype='boundary') 
+            print( botbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            option_bot = st.selectbox("BOT Boundary Type: ",('Z','Q'))
+            st.write(option_bot)
+            fig_botbndry=go.Figure(data=go.Scatter(x=np.arange(botbndry.shape[0]),y=botbndry))
+            st.plotly_chart(fig_botbndry)
+
+    if st.checkbox('Left Side Boundary'):
+        st.subheader("Left Side Boundary")
+        dat_lbndry = st.file_uploader("Upload Left Side Boundary", type='txt')
+        if dat_lbndry:
+            lbndry = parse_txt(dat_lbndry, filetype='boundary') 
+            print(  lbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            option_l = st.selectbox("LEFT Boundary Type: ",('Z','Q'))
+            st.write(option_l)
+            fig_lbndry=go.Figure(data=go.Scatter(x=np.arange(lbndry.shape[0]),y=lbndry))
+            st.plotly_chart(fig_lbndry)    
+    
+    
+    if st.checkbox('Right Side Boundary'):
+        st.subheader("Right Side Boundary")
+        dat_rbndry = st.file_uploader("Upload Right Side Boundary",type='txt')
+        if dat_rbndry:
+            rbndry = parse_txt(dat_rbndry,filetype='boundary') 
+            print(  rbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            option_r = st.selectbox("RIGHT Boundary Type: ",('Z','Q'))
+            st.write(option_r)
+            fig_rbndry=go.Figure(data=go.Scatter(x=np.arange(rbndry.shape[0]),y=rbndry))
+            st.plotly_chart(fig_rbndry)  
