@@ -20,7 +20,7 @@ def parse_txt(filename, filetype='matrix'):
 
 
 def write():
-    st.title("Data page")
+    st.title("Data 2D page")
     # st.image("website/assets/logo.png", use_column_width=True)
 
     if st.checkbox('Topological Map'):

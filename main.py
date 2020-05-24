@@ -1,16 +1,20 @@
 import streamlit as st
 
+import data_2D
 import data
 import params
 import run
 import tools
-
-PAGES = {
-    "Data": data,
+import data_1D
+from ordereddict import OrderedDict
+PAGES = OrderedDict({
+    "Data_2D": data_2D,
+    "Data_1D": data_1D,
     "Parameters": params,
     "Run": run,
     "Tools": tools,
-}
+    "Data": data
+})
 
 
 def main():
