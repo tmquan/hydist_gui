@@ -84,3 +84,11 @@ def write():
     except:
         st.write('Not a number !!! try again !!')
 
+    try:
+        crit_FS = st.text_input('9. Critical Factor of Safty Value : ','Add a value')
+        #st.latex(r'''kg/m^3''')
+        if not crit_FS.isnumeric():
+            raise Exception('Your value is not number type !!! Please try again !')
+        st.write('The current Critical Factor of Safty Value is ',crit_FS)
+    except:
+        st.write('Not a number !!! try again !!')
