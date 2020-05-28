@@ -16,9 +16,10 @@ def write():
         st.latex(r'''kg/m^3''')
         if not part_dens.isnumeric():
             raise Exception('Your value is not number type !!! Please try again !')
-        st.write('The current mean mass density of particals is ',part_dens,'kg/m3')
+        st.write('*The current mean mass density of particals is *',part_dens,'*kg/m3*')
     except:
-        st.write('Not a number !!! try again !!')
+        st.write('*Not a number !!! try again !!*')
+      
 
     
     try:
