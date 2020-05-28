@@ -23,6 +23,15 @@ def write():
     st.title("Data 2D page")
     # st.image("website/assets/logo.png", use_column_width=True)
 
+
+
+    ########################################################
+    ###               INITIAL MAP                       ####
+    ########################################################
+
+
+
+
     if st.checkbox('Topological Map'):
         st.subheader("Topological Map")
         
@@ -143,6 +152,14 @@ def write():
                                     width=500)
             st.plotly_chart(fig_map_fw)
 
+
+
+    ##################################################
+    #   HYDROLOGY    BOUNDARIES                      #
+    ##################################################
+
+
+
     if st.checkbox('Upper Boundary'):
         st.subheader("Upper Boundary")
         dat_upbndry = st.file_uploader("Upload Upper Boundary", type='txt')
@@ -190,4 +207,50 @@ def write():
             option_r = st.selectbox("RIGHT Boundary Type: ",('Z','Q'))
             st.write(option_r)
             fig_rbndry=go.Figure(data=go.Scatter(x=np.arange(rbndry.shape[0]),y=rbndry))
-            st.plotly_chart(fig_rbndry)  
+            st.plotly_chart(fig_rbndry) 
+
+    ########################################################
+    ###        SEDIMENT CONCENTRATION                    ###
+    ########################################################
+
+
+    if st.checkbox('Upper Sediment Boundary'):
+        st.subheader("Upper Sediment Boundary")
+        dat_FSupbndry = st.file_uploader("Upload Upper Sediment Boundary", type='txt')
+        if dat_FSupbndry:
+            FSupbndry = parse_txt(dat_FSupbndry, filetype='boundary') 
+            print(  FSupbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            fig_FSupbndry=go.Figure(data=go.Scatter(x=np.arange(FSupbndry.shape[0]), y=FSupbndry))
+            st.plotly_chart(fig_FSupbndry)
+        
+    if st.checkbox('Bottom Sediment Boundary'):
+        st.subheader("Bottom Sediment Boundary")
+        dat_FSbotbndry = st.file_uploader("Upload Bottom Sediment Boundary", type='txt')
+        if dat_FSbotbndry:
+            FSbotbndry = parse_txt(dat_FSbotbndry,filetype='boundary') 
+            print( FSbotbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            fig_FSbotbndry=go.Figure(data=go.Scatter(x=np.arange(FSbotbndry.shape[0]),y=FSbotbndry))
+            st.plotly_chart(fig_FSbotbndry)
+
+    if st.checkbox('Left Side Sediment Boundary'):
+        st.subheader("Left Side Sediment Boundary")
+        dat_FSlbndry = st.file_uploader("Upload Left Side Sediment Boundary", type='txt')
+        if dat_FSlbndry:
+            FSlbndry = parse_txt(dat_FSlbndry, filetype='boundary') 
+            print(  FSlbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            fig_FSlbndry=go.Figure(data=go.Scatter(x=np.arange(FSlbndry.shape[0]),y=FSlbndry))
+            st.plotly_chart(fig_FSlbndry)    
+    
+    
+    if st.checkbox('Right Side Sediment Boundary'):
+        st.subheader("Right Side Sediment Boundary")
+        dat_FSrbndry = st.file_uploader("Upload Right Side Sediment Boundary",type='txt')
+        if dat_FSrbndry:
+            FSrbndry = parse_txt(dat_FSrbndry,filetype='boundary') 
+            print(  FSrbndry.shape )
+            # if st.selectbox("Boundary Type: ",('Z','Q')):
+            fig_FSrbndry=go.Figure(data=go.Scatter(x=np.arange(FSrbndry.shape[0]),y=FSrbndry))
+            st.plotly_chart(fig_FSrbndry)  
