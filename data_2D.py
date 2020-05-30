@@ -24,7 +24,7 @@ def write():
     # st.image("website/assets/logo.png", use_column_width=True)
 
 
-    st.latex('1. Initial Maps')
+    st.latex('1. Initial~Maps')
     ########################################################
     ###               INITIAL MAP                       ####
     ########################################################
@@ -212,7 +212,7 @@ def write():
     ########################################################
     ###        SEDIMENT CONCENTRATION                    ###
     ########################################################
-    st.latex('3. Sediment Boundaries')
+    st.latex('3. Sediment~Boundaries')
 
     if st.checkbox('3.1 Upper Sediment Boundary'):
         st.subheader("Upper Sediment Boundary")
