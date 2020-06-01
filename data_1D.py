@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 # with open("website/assets/overall_100_topics_enhanced.html", 'r') as f:
 #     html_string = f.read()
 
+
 def parse_txt(filename, filetype='matrix'):
     if filetype == 'matrix':
         mat = np.loadtxt(filename)
@@ -30,7 +31,7 @@ def is_number(s):
 
 def write():
     st.title("Data 1D page")
-    st.latex('1. Initial Maps')
+    st.latex('1.~Initial~Maps')
     ########################################################
     ####            Maps                                ####
     ########################################################
@@ -97,102 +98,112 @@ def write():
     ########################################
     ###             Boundaries        ######
     ########################################
-    st.latex('2. Boundaries')
+    st.latex('2.~Boundaries')
 
     if st.checkbox('2.1 No.1 Boundary'):
         st.subheader("No.1 Boundary")
         dat_bndry1 = st.file_uploader("Upload No.1 Boundary", type='txt')
         if dat_bndry1:
-            bndry1 = parse_txt(dat_bndry1, filetype='boundary') 
-            print(  bndry1.shape )
+            bndry1 = parse_txt(dat_bndry1, filetype='boundary')
+            print(bndry1.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            option_1 = st.selectbox("No.1 Boundary Type: ", ('Z','Q'))
+            option_1 = st.selectbox("No.1 Boundary Type: ", ('Z', 'Q'))
             st.write(option_1)
-            fig_bndry1=go.Figure(data=go.Scatter(x=np.arange(bndry1.shape[0]), y=bndry1))
+            fig_bndry1 = go.Figure(data=go.Scatter(
+                x=np.arange(bndry1.shape[0]), y=bndry1))
             st.plotly_chart(fig_bndry1)
-        
+
     if st.checkbox('2.2 No.2 Boundary'):
         st.subheader("No.2 Boundary")
         dat_bndry2 = st.file_uploader("Upload No.2 Boundary", type='txt')
         if dat_bndry2:
-            bndry2 = parse_txt(dat_bndry2, filetype='boundary') 
-            print( bndry2.shape )
+            bndry2 = parse_txt(dat_bndry2, filetype='boundary')
+            print(bndry2.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            option_2 = st.selectbox("No.2 Boundary Type: ", ('Z','Q'))
+            option_2 = st.selectbox("No.2 Boundary Type: ", ('Z', 'Q'))
             st.write(option_2)
-            fig_bndry2=go.Figure(data=go.Scatter(x=np.arange(bndry2.shape[0]), y=bndry2))
+            fig_bndry2 = go.Figure(data=go.Scatter(
+                x=np.arange(bndry2.shape[0]), y=bndry2))
             st.plotly_chart(fig_bndry2)
 
     if st.checkbox('2.3 No.3 Boundary'):
         st.subheader("No.3 Boundary")
         dat_bndry3 = st.file_uploader("Upload No.3 Boundary", type='txt')
         if dat_bndry3:
-            bndry3 = parse_txt(dat_bndry3, filetype='boundary') 
-            print(  bndry3.shape )
+            bndry3 = parse_txt(dat_bndry3, filetype='boundary')
+            print(bndry3.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            option_3 = st.selectbox("No.3 Boundary Type: ", ('Z','Q'))
+            option_3 = st.selectbox("No.3 Boundary Type: ", ('Z', 'Q'))
             st.write(option_3)
-            fig_bndry3=go.Figure(data=go.Scatter(x=np.arange(bndry3.shape[0]), y=bndry3))
-            st.plotly_chart(fig_bndry3)    
-    
+            fig_bndry3 = go.Figure(data=go.Scatter(
+                x=np.arange(bndry3.shape[0]), y=bndry3))
+            st.plotly_chart(fig_bndry3)
+
     if st.checkbox('2.4 No.4 Boundary'):
         st.subheader("No.4 Boundary")
         dat_bndry4 = st.file_uploader("Upload No.4 Boundary", type='txt')
         if dat_bndry4:
-            bndry4 = parse_txt(dat_bndry4, filetype='boundary') 
-            print( bndry4.shape )
+            bndry4 = parse_txt(dat_bndry4, filetype='boundary')
+            print(bndry4.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            option_4 = st.selectbox("No.4 Boundary Type: ", ('Z','Q'))
+            option_4 = st.selectbox("No.4 Boundary Type: ", ('Z', 'Q'))
             st.write(option_4)
-            fig_bndry4=go.Figure(data=go.Scatter(x=np.arange(bndry4.shape[0]), y=bndry4))
-            st.plotly_chart(fig_bndry4)  
-    
+            fig_bndry4 = go.Figure(data=go.Scatter(
+                x=np.arange(bndry4.shape[0]), y=bndry4))
+            st.plotly_chart(fig_bndry4)
 
     #############################################
     ####            Sediment Boundaries     #####
     #############################################
-    st.latex('3. Sediment Boundaries')
+    st.latex('3.~Sediment~Boundaries')
 
     if st.checkbox('3.1 No.1 Sediment Boundary'):
         st.subheader("No.1 Sediment Boundary")
-        dat_FSbndry1 = st.file_uploader("Upload No.1 Sediment Boundary", type='txt')
+        dat_FSbndry1 = st.file_uploader(
+            "Upload No.1 Sediment Boundary", type='txt')
         if dat_FSbndry1:
-            FSbndry1 = parse_txt(dat_FSbndry1, filetype='boundary') 
-            print(  FSbndry1.shape )
+            FSbndry1 = parse_txt(dat_FSbndry1, filetype='boundary')
+            print(FSbndry1.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            fig_FSbndry1=go.Figure(data=go.Scatter(x=np.arange(FSbndry1.shape[0]), y=FSbndry1))
+            fig_FSbndry1 = go.Figure(data=go.Scatter(
+                x=np.arange(FSbndry1.shape[0]), y=FSbndry1))
             st.plotly_chart(fig_FSbndry1)
-        
+
     if st.checkbox('3.2 No.2 Sediment Boundary'):
         st.subheader("No.2 Sediment Boundary")
-        dat_FSbndry2 = st.file_uploader("Upload No.2 Sedimnet Boundary", type='txt')
+        dat_FSbndry2 = st.file_uploader(
+            "Upload No.2 Sedimnet Boundary", type='txt')
         if dat_FSbndry2:
-            FSbndry2 = parse_txt(dat_FSbndry2, filetype='boundary') 
-            print( FSbndry2.shape )
+            FSbndry2 = parse_txt(dat_FSbndry2, filetype='boundary')
+            print(FSbndry2.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            fig_FSbndry2=go.Figure(data=go.Scatter(x=np.arange(FSbndry2.shape[0]), y=FSbndry2))
+            fig_FSbndry2 = go.Figure(data=go.Scatter(
+                x=np.arange(FSbndry2.shape[0]), y=FSbndry2))
             st.plotly_chart(fig_FSbndry2)
 
     if st.checkbox('3.3 No.3 Sediment Boundary'):
         st.subheader("No.3 Sediment Boundary")
-        dat_FSbndry3 = st.file_uploader("Upload No.3 Sediment Boundary", type='txt')
+        dat_FSbndry3 = st.file_uploader(
+            "Upload No.3 Sediment Boundary", type='txt')
         if dat_FSbndry3:
-            FSbndry3 = parse_txt(dat_FSbndry3, filetype='boundary') 
-            print(  FSbndry3.shape )
+            FSbndry3 = parse_txt(dat_FSbndry3, filetype='boundary')
+            print(FSbndry3.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            fig_FSbndry3=go.Figure(data=go.Scatter(x=np.arange(FSbndry3.shape[0]), y=FSbndry3))
-            st.plotly_chart(fig_FSbndry3)    
-    
+            fig_FSbndry3 = go.Figure(data=go.Scatter(
+                x=np.arange(FSbndry3.shape[0]), y=FSbndry3))
+            st.plotly_chart(fig_FSbndry3)
+
     if st.checkbox('3.4 No.4 Sediment Boundary'):
         st.subheader("No.4 Sedimnet Boundary")
         dat_FSbndry4 = st.file_uploader("Upload No.4 Boundary", type='txt')
         if dat_FSbndry4:
-            FSbndry4 = parse_txt(dat_FSbndry4, filetype='boundary') 
-            print( FSbndry4.shape )
+            FSbndry4 = parse_txt(dat_FSbndry4, filetype='boundary')
+            print(FSbndry4.shape)
             # if st.selectbox("Boundary Type: ",('Z','Q')):
-            fig_FSbndry4=go.Figure(data=go.Scatter(x=np.arange(FSbndry4.shape[0]), y=FSbndry4))
-            st.plotly_chart(fig_FSbndry4)  
-    
+            fig_FSbndry4 = go.Figure(data=go.Scatter(
+                x=np.arange(FSbndry4.shape[0]), y=FSbndry4))
+            st.plotly_chart(fig_FSbndry4)
+
     ################################################
     ####            Parameters                  ####
     ################################################
