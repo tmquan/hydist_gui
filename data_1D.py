@@ -18,6 +18,15 @@ def parse_txt(filename, filetype='matrix'):
         array = np.transpose(np.loadtxt(filename))
         return array
 
+def is_number(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+#def parse_1D(file):
+
 
 def write():
     st.title("Data 1D page")
@@ -28,29 +37,29 @@ def write():
 
     if st.checkbox('1.1 River Network Map'):
         st.subheader("River Network")
-        dat_net = st.file_uploader("Upload River Network", type="txt")
-        if dat_net:
-            # Process you file here
-            map_net = parse_txt(dat_net, filetype='matrix')
-            print(map_net.shape)
-            fig_map_net = px.imshow(np.transpose(map_net),
-                                     color_continuous_scale='Blues',
-                                     origin='lower',
-                                     width=500)
-            st.plotly_chart(fig_map_net)
+        # dat_net = st.file_uploader("Upload River Network", type="txt")
+        # if dat_net:
+        #     # Process you file here
+        #     map_net = parse_txt(dat_net, filetype='matrix')
+        #     print(map_net.shape)
+        #     fig_map_net = px.imshow(np.transpose(map_net),
+        #                              color_continuous_scale='Blues',
+        #                              origin='lower',
+        #                              width=500)
+        #     st.plotly_chart(fig_map_net)
 
     if st.checkbox('1.2 Cross Section Map'):
         st.subheader("Cross Section")
         dat_section = st.file_uploader("Upload Cross Section Map", type="txt")
-        if dat_section:
-            # Process you file here
-            map_section = parse_txt(dat_section, filetype='matrix')
-            print(map_section.shape)
-            fig_map_section = px.imshow(np.transpose(map_section),
-                                     color_continuous_scale='Purples_r',
-                                     origin='lower',
-                                     width=500)
-            st.plotly_chart(fig_map_section)
+        # if dat_section:
+        #     # Process you file here
+        #     map_section = parse_txt(dat_section, filetype='matrix')
+        #     print(map_section.shape)
+        #     fig_map_section = px.imshow(np.transpose(map_section),
+        #                              color_continuous_scale='Purples_r',
+        #                              origin='lower',
+        #                              width=500)
+        #     st.plotly_chart(fig_map_section)
 
     if st.checkbox('1.3 Bed Level Map'):
         st.subheader('Bed Level Map')
@@ -58,35 +67,32 @@ def write():
         if dat_bed:
             map_bed = parse_txt(dat_bed, filetype='matrix')
             print(map_bed.shape)
-            fig_map_bed = px.imshow(np.transpose(map_bed),
-                                    color_continuous_scale='Blues',
-                                    origin='lower',
-                                    width=500)
+            #fig_map_bed = go.Figure(data=go.Scatter(x=np.arange(dat_bed.shape[3]), y=dat_bed[4,:]]))
             st.plotly_chart(fig_map_bed)
 
     if st.checkbox('1.4 Tributary Map'):
         st.subheader("Tributary Map")
         dat_tributary = st.file_uploader("Upload Tributary Map", type='txt')
-        if dat_tributary:
-            map_tributary = parse_txt(dat_tributary, filetype='matrix')
-            print(map_tributary.shape)
-            fig_map_tributary = px.imshow(np.transpose(map_tributary),
-                                    color_continuous_scale='Blues',
-                                   origin='lower',
-                                    width=500)
-            st.plotly_chart(fig_map_tributary)
+        # if dat_tributary:
+        #     map_tributary = parse_txt(dat_tributary, filetype='matrix')
+        #     print(map_tributary.shape)
+        #     fig_map_tributary = px.imshow(np.transpose(map_tributary),
+        #                             color_continuous_scale='Blues',
+        #                            origin='lower',
+        #                             width=500)
+        #     st.plotly_chart(fig_map_tributary)
 
     if st.checkbox('1.5 Tributary Connection Map'):
         st.subheader("Tributary Connection Map")
         dat_tributary_connect = st.file_uploader("Upload Tributary Connection Map", type='txt')
-        if dat_tributary_connect:
-            map_tributary_connect = parse_txt(dat_tributary_connect, filetype='matrix')
-            print(map_tributary_connect.shape)
-            fig_map_tributary_connect = px.imshow(np.transpose(map_tributary_connect),
-                                    color_continuous_scale='Blues',
-                                   origin='lower',
-                                    width=500)
-            st.plotly_chart(fig_map_tributary_connect)
+        # if dat_tributary_connect:
+        #     map_tributary_connect = parse_txt(dat_tributary_connect, filetype='matrix')
+        #     print(map_tributary_connect.shape)
+        #     fig_map_tributary_connect = px.imshow(np.transpose(map_tributary_connect),
+        #                             color_continuous_scale='Blues',
+        #                            origin='lower',
+        #                             width=500)
+        #     st.plotly_chart(fig_map_tributary_connect)
 
     ########################################
     ###             Boundaries        ######
@@ -192,39 +198,35 @@ def write():
     ################################################
     st.latex('4. Parameters')
 
-    try:
-        water_level_1D = st.text_input('4.1 Water level : ', 'Add a value')
-        st.latex(r'''m''')
-        if not water_level_1D.isnumeric():
-            raise Exception('Your value is not number type !!! Please try again !')
+
+    water_level_1D = st.text_input('4.1 Water level : ', 'Add a value')
+    st.latex(r'''m''')
+    if is_number(water_level_1D):
         st.write('*The current Water level is *', water_level_1D, '*m*')
-    except:
+    else:
+        st.write('*Not a number !!! try again !!*')        
+
+
+    discharge_1D = st.text_input('4.2 Discharge : ', 'Add a value')
+    st.latex(r'''m^3/s''')
+    if is_number(discharge_1D):
+        st.write('*The current Discharge is *', discharge_1D, '*m3/s*')
+    else:
         st.write('*Not a number !!! try again !!*')
 
-    try:
-        discharge_1D = st.text_input('4.2 Discharge : ', 'Add a value')
-        st.latex(r'''m^3/s''')
-        if not discharge_1D.isnumeric():
-            raise Exception('Your value is not number type !!! Please try again !')
-        st.write('*The current Discharge is *', discharge_1D, '*m3/s*')
-    except:
-        st.write('*Not a number !!! try again !!*')
-    
-    try:
-        rough_coef_1D = st.text_input('4.3 Roughness Coefficient : ', 'Add a value')
-        if not rough_coef_1D.isnumeric():
-            raise Exception('Your value is not number type !!! Please try again !')
+
+    rough_coef_1D = st.text_input('4.3 Roughness Coefficient : ', 'Add a value')
+    if is_number(rough_coef_1D):
         st.write('*The current roughness coefficient is *', rough_coef_1D)
-    except:
+    else:
         st.write('*Not a number !!! try again !!*')
     
-    try:
-        dispersion_coef_1D = st.text_input('4.4 Dispersion Coefficient  : ','Add a value')
-        st.latex(r'''m^2/s''')
-        if not dispersion_coef_1D.isnumeric():
-            raise Exception('Your value is not number type !!! Please try again !')
+    dispersion_coef_1D = st.text_input('4.4 Dispersion Coefficient  : ','Add a value')
+    st.latex(r'''m^2/s''')
+    if is_number(dispersion_coef_1D):
         st.write('*The current Dispersion Coefficient is *', dispersion_coef_1D, '*m^2/s*')
-    except:
+    else:
         st.write('*Not a number !!! try again !!*')
+
 
 
