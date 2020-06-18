@@ -81,12 +81,17 @@ def main():
         page = PAGES_params[data_params_option]
         with st.spinner("Loading Page ..."):
             page.write()
+
+
     if st.sidebar.checkbox("Run"):
+        page = PAGES["Run"]
         with st.spinner("Loading page ..."):
-            "Run".write()
+            page.write()
+            
     if st.sidebar.checkbox("Tools"):
-        with st.spinner("Loading page ..."):
-            "Tools".write()
+        page = PAGES["Tools"]
+        with st.spinner("Loading page ..."):    
+            page.write()
 
 
 
@@ -94,13 +99,6 @@ def main():
     # " Go to", list(PAGES.keys())
     # with st.spinner("Loading Page ..."):
     #     page.write()  # each page has a write function
-
-  
-
-
-
-
-
 
 if __name__ == "__main__":
     main()
