@@ -122,12 +122,12 @@ def write():
                             # color_continuous_midpoint=0.5,
                             range_color=(0, 1),
                             origin='lower',
-                            width=500)
+                            width=435)
         fig_fix = st.plotly_chart(fig_mag)
 
         # service = multiprocessing.Process(name='command_service', target=command_service)
         # service.start()
-        if st.checkbox('Run'):
+        if st.checkbox('Progress'):
             status_text = st.empty()
             for hour in range(hours):
                 # # status_text.text("%i simulated hours complete" % hour)
@@ -147,7 +147,7 @@ def write():
                 # mag = vth_dat[:,3]
                 # print(mag.shape)
                 # mag = mag.reshape(dimy, dimx)+hour
-                vth_dir = 'core/Outputs/TanChau10m/velocity/VTH/'
+                vth_dir = 'core/Outputs/TanChau20m/velocity/VTH/'
                 u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u*')))
                 v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v*')))
                 z_files = natsorted(glob.glob(os.path.join(vth_dir, 'z*')))
@@ -158,14 +158,14 @@ def write():
                 u = np.load(u_file).transpose()
                 v = np.load(v_file).transpose()
                 y, x = np.meshgrid(np.arange(0, dimy, 1), np.arange(0, dimx, 1))
-                
+                time.sleep(2)
                 mag = np.sqrt(u**2+v**2)
                 fig_mag = px.imshow(mag, 
                                 color_continuous_scale=option_mag,
                                 # color_continuous_midpoint=0.5,
                                 range_color=(0, 1),
                                 origin='lower',
-                                width=500)
+                                width=435)
                 fig_fix.plotly_chart(fig_mag)
 
                 # fig_vth = ff.create_quiver(x, y, u, v,

@@ -6,7 +6,12 @@ import params
 import run
 import tools
 import data_1D
-from ordereddict import OrderedDict
+# from ordereddict import OrderedDict
+import sys
+if sys.version_info > (2, 7):
+    from collections import OrderedDict
+else:
+    from ordereddict import OrderedDict
 #PAGES_1D
 import initial_maps_1D
 import boundaries_1D
@@ -52,15 +57,15 @@ PAGES_1D = OrderedDict({
 })
 
 PAGES_params = OrderedDict({
-    "Meam mass density of particals" : part_dens,
-    "Void ratio of sediment" : epsilon,
-    "Mean diameter of sediment" : dm,
-    "Critical bed shear stress for deposition at bottom" : crit_toe,
-    "Critical bed shear stress for erosion at bottom" : crit_tod,
-    "Sediment size-depended coefficient" : M,
-    "Kinematic viscosity coefficient " : v,
-    "Mass density of water" : mass_dens,
-    "Critical Factor of Safty Value " : crit_FS
+    "Mean mass density of particles" : part_dens,                       #2600
+    "Void ratio of sediment" : epsilon,                                 #0.4
+    "Mean diameter of sediment" : dm,                                   #0.0001
+    "Critical bed shear stress for deposition at bottom" : crit_toe,    #0.28
+    "Critical bed shear stress for erosion at bottom" : crit_tod,       #0.02
+    "Sediment size-depended coefficient" : M,                           #0.00004
+    "Kinematic viscosity coefficient " : v,                             #1.01e-6    
+    "Mass density of water" : mass_dens,                                #1000    
+    "Critical Factor of Safty Value " : crit_FS                         #1.114
 })
 
 

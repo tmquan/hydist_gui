@@ -21,7 +21,7 @@ def write():
     part_dens = st.text_input('1. Mean mass density of particles : ', 'Add a value')
     st.latex(r'''kg/m^3''')
     if is_number(part_dens):
-        st.write('*The current mean mass density of particals is *', part_dens, '*kg/m3*')
+        st.write('*The current mean mass density of particles is *', part_dens, '*kg/m3*')
     else:
         st.write('*Not a number !!! try again !!*')
     
