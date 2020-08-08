@@ -1,5 +1,5 @@
 import streamlit as st
-
+import SessionState as ss
 import data_2D
 #import data
 import params
@@ -32,6 +32,7 @@ import crit_tod
 import crit_toe
 import dm
 
+import SessionState as ss
 
 
 PAGES = OrderedDict({
@@ -53,7 +54,7 @@ PAGES_1D = OrderedDict({
     "Initial Maps": initial_maps_1D,
     "Boundaries": boundaries_1D,
     "Sediment Boundaries" : sed_bound_1D,
-    "Parameters" : params_1D
+    # "Parameters" : params_1D
 })
 
 PAGES_params = OrderedDict({
@@ -70,34 +71,55 @@ PAGES_params = OrderedDict({
 
 
 def main():
-    st.sidebar.title("Navigation")   
-    if st.sidebar.checkbox("Data 2D"):
-        data_2D_option = st.sidebar.selectbox("Input data 2D ",list(PAGES_2D.keys()))
+    session_data_2D = ss.SessionState()
+    session_tools = ss.SessionState()
+    session_data_1D = ss.SessionState()
+    session_run = ss.SessionState()
+    session_params = ss.SessionState()
+
+    session = ss.get(data_2D = None, data_1D = None,
+                     Parameters = None, Run = None,
+                     Tools = None) 
+    # session = ss.get(data_2D = session_data_2D, data_1D = session_data_1D,
+    #                  Parameters = session_params, Run = session_run,
+    #                  Tools = session_tools)   
+
+    st.sidebar.title("HYDIST")
+    option_page = st.sidebar.radio("",("Data 2D", "Data_1D", "Parameters", "Tools", "Run"))   
+    
+    if option_page == "Data 2D":
+        data_2D_option = st.sidebar.radio("Input data 2D ",list(PAGES_2D.keys()))
         page = PAGES_2D[data_2D_option]
         with st.spinner("Loading Page ..."):
-            page.write()
-    if st.sidebar.checkbox("Data 1D"):
-        data_1D_option = st.sidebar.selectbox("Input data 1D ",list(PAGES_1D.keys()))
+            page.write(session_data_2D)
+        session.data_2D = session_data_2D
+
+    if option_page == "Data 1D":
+        data_1D_option = st.sidebar.radio("Input data 1D ",list(PAGES_1D.keys()))
         page = PAGES_1D[data_1D_option]
         with st.spinner("Loading Page ..."):
-            page.write()
-    if st.sidebar.checkbox("Parameters"):
-        data_params_option = st.sidebar.selectbox("Input Prameters 2D ",list(PAGES_params.keys()))
+            page.write(session_data_1D)
+        session.data_1D = session_data_1D
+    
+    if option_page == "Parameters":
+        data_params_option = st.sidebar.radio("Input Prameters 2D ",list(PAGES_params.keys()))
         page = PAGES_params[data_params_option]
         with st.spinner("Loading Page ..."):
-            page.write()
+            page.write(session_params)
+        session.Parameters = session_params
 
 
-    if st.sidebar.checkbox("Run"):
+    if option_page == "Run":
         page = PAGES["Run"]
         with st.spinner("Loading page ..."):
-            page.write()
-            
-    if st.sidebar.checkbox("Tools"):
+            page.write(session_run)
+        session.Run = session_run
+
+    if option_page == "Tools":
         page = PAGES["Tools"]
         with st.spinner("Loading page ..."):    
-            page.write()
-
+            page.write(session_tools)
+        session.Tools = session_tools
 
 
     # page = PAGES[selection]

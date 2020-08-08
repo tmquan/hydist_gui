@@ -2,6 +2,7 @@ import streamlit as st
 import numpy as np
 import plotly_express as px
 import plotly.graph_objects as go
+import SessionState as ss
 # not used as originally intended to be render on the page itself, but not able to do so.
 # with open("website/assets/overall_100_topics_enhanced.html", 'r') as f:
 #     html_string = f.read()
@@ -29,18 +30,25 @@ def is_number(s):
 #def parse_1D(file):
 
 
-def write():
+def write(session):
     st.title("Data 1D page")
     ########################################
     ###             Boundaries        ######
     ########################################
     st.latex('2.~Boundaries')
+    session = ss.get(
+        isNo1Bndry = False, no1BndryData = None,
+        isNo2Bndry = False, no2BndryData = None,
+        isNo3Bndry = False, no3BndryData = None,
+        isNo4Bndry = False, no4BndryData = None)
     if st.checkbox('2.1 No.1 Boundary'):
         st.subheader("No.1 Boundary")
+        session.isNo1Bndry = True
         dat_bndry1 = st.file_uploader("Upload No.1 Boundary", type='txt')
         if dat_bndry1:
             bndry1 = parse_txt(dat_bndry1, filetype='boundary')
             print(bndry1.shape)
+            session.no1BndryData = bndry1
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_1 = st.selectbox("No.1 Boundary Type: ", ('Z', 'Q'))
             st.write(option_1)
@@ -50,10 +58,12 @@ def write():
 
     if st.checkbox('2.2 No.2 Boundary'):
         st.subheader("No.2 Boundary")
+        session.isNo2Bndry = True
         dat_bndry2 = st.file_uploader("Upload No.2 Boundary", type='txt')
         if dat_bndry2:
             bndry2 = parse_txt(dat_bndry2, filetype='boundary')
             print(bndry2.shape)
+            session.no2BndryData = bndry2
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_2 = st.selectbox("No.2 Boundary Type: ", ('Z', 'Q'))
             st.write(option_2)
@@ -63,10 +73,12 @@ def write():
 
     if st.checkbox('2.3 No.3 Boundary'):
         st.subheader("No.3 Boundary")
+        session.isNo3Bndry = True
         dat_bndry3 = st.file_uploader("Upload No.3 Boundary", type='txt')
         if dat_bndry3:
             bndry3 = parse_txt(dat_bndry3, filetype='boundary')
             print(bndry3.shape)
+            session.no3BndryData = bndry3
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_3 = st.selectbox("No.3 Boundary Type: ", ('Z', 'Q'))
             st.write(option_3)
@@ -76,10 +88,12 @@ def write():
 
     if st.checkbox('2.4 No.4 Boundary'):
         st.subheader("No.4 Boundary")
+        session.isNo4Bndry = True
         dat_bndry4 = st.file_uploader("Upload No.4 Boundary", type='txt')
         if dat_bndry4:
             bndry4 = parse_txt(dat_bndry4, filetype='boundary')
             print(bndry4.shape)
+            session.no4BndryData = bndry4
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_4 = st.selectbox("No.4 Boundary Type: ", ('Z', 'Q'))
             st.write(option_4)

@@ -15,12 +15,14 @@ import plotly_express as px
 import plotly.figure_factory as ff
 import plotly.graph_objects as go
 
+import SessionState as ss
+
 def command_service():
     name = multiprocessing.current_process().name
     print(name, 'Starting')
     cmd = 'sh run_TanChau20m.sh'
     print(cmd)
-    # os.system(cmd)
+    os.system(cmd)
     time.sleep(1)
     print(name, 'Exiting')
 
@@ -48,7 +50,11 @@ def parse_grd(file_name, verbose=True):
     return grd
 
 
-def write():
+def write(session):
+    session = ss.get(
+        isStart = False, magnitudeScalar = None,
+        isProgress = False
+        )
     # start_date = st.date_input("Start date", datetime.date(2020, 01, 01))
     # start_time = st.time_input('Start time', datetime.time(00, 00))
     # stop_date = st.date_input("Stop date", datetime.date(2020, 12, 31))
@@ -100,7 +106,10 @@ def write():
     dimx = 845
     mag = -1*np.ones((dimy, dimx))
 
-    if st.checkbox('Start'):
+    
+
+    if st.button('Start'):
+        session.isStart = True
         option_mag = st.selectbox("Color scaler for magnitude ", (
             'aggrnyl', 'agsunset', 'blackbody', 'bluered', 'blues', 'blugrn', 'bluyl', 'brwnyl',
             'bugn', 'bupu', 'burg', 'burgyl', 'cividis', 'darkmint', 'electric', 'emrld',
@@ -116,7 +125,7 @@ def write():
             'phase',       'twilight',    'mrybm',       'mygbm'
         ))
         st.write('Your Scaler is :  ' + option_mag)
-
+        session.magnitudeScalar = option_mag
         fig_mag = px.imshow(mag, 
                             color_continuous_scale=option_mag,
                             # color_continuous_midpoint=0.5,
@@ -127,8 +136,14 @@ def write():
 
         # service = multiprocessing.Process(name='command_service', target=command_service)
         # service.start()
-        if st.checkbox('Progress'):
+        if st.button("Run"):
+        # if st.checkbox('Progress'):
+            session.isProgress = True
             status_text = st.empty()
+            service = multiprocessing.Process(name='command_service', target=command_service)
+            service.start()
+            if st.button("Stop"):
+                service.terminate()
             for hour in range(hours):
                 # # status_text.text("%i simulated hours complete" % hour)
                 # # time.sleep(0.05)
