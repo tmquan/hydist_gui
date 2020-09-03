@@ -51,9 +51,17 @@ def write(session):
             session.no1BndryData = bndry1
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_1 = st.selectbox("No.1 Boundary Type: ", ('Z', 'Q'))
-            st.write(option_1)
-            fig_bndry1 = go.Figure(data=go.Scatter(
-                x=np.arange(bndry1.shape[0]), y=bndry1))
+            # st.write(option_1)
+            if option_1 == "Z":
+                fig_bndry1 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry1.shape[0]), y=bndry1), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_bndry1 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry1.shape[0]), y=bndry1), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_bndry1 = go.Figure(data=go.Scatter(
+            #     x=np.arange(bndry1.shape[0]), y=bndry1))
             st.plotly_chart(fig_bndry1)
 
     if st.checkbox('2.2 No.2 Boundary'):
@@ -66,9 +74,17 @@ def write(session):
             session.no2BndryData = bndry2
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_2 = st.selectbox("No.2 Boundary Type: ", ('Z', 'Q'))
-            st.write(option_2)
-            fig_bndry2 = go.Figure(data=go.Scatter(
-                x=np.arange(bndry2.shape[0]), y=bndry2))
+            # st.write(option_2)
+            if option_2 == "Z":
+                fig_bndry2 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry2.shape[0]), y=bndry2), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_bndry2 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry2.shape[0]), y=bndry2), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_bndry2 = go.Figure(data=go.Scatter(
+                # x=np.arange(bndry2.shape[0]), y=bndry2))
             st.plotly_chart(fig_bndry2)
 
     if st.checkbox('2.3 No.3 Boundary'):
@@ -81,9 +97,17 @@ def write(session):
             session.no3BndryData = bndry3
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_3 = st.selectbox("No.3 Boundary Type: ", ('Z', 'Q'))
-            st.write(option_3)
-            fig_bndry3 = go.Figure(data=go.Scatter(
-                x=np.arange(bndry3.shape[0]), y=bndry3))
+            # st.write(option_3)
+            if option_up == "Z":
+                fig_bndry3 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry3.shape[0]), y=bndry3), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_bndry3 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry3.shape[0]), y=bndry3), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_bndry3 = go.Figure(data=go.Scatter(
+                # x=np.arange(bndry3.shape[0]), y=bndry3))
             st.plotly_chart(fig_bndry3)
 
     if st.checkbox('2.4 No.4 Boundary'):
@@ -96,7 +120,15 @@ def write(session):
             session.no4BndryData = bndry4
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_4 = st.selectbox("No.4 Boundary Type: ", ('Z', 'Q'))
-            st.write(option_4)
-            fig_bndry4 = go.Figure(data=go.Scatter(
-                x=np.arange(bndry4.shape[0]), y=bndry4))
+            # st.write(option_4)
+            if option_up == "Z":
+                fig_bndry4 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry4.shape[0]), y=bndry4), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_bndry4 = go.Figure(data=go.Scatter(
+                                            x=np.arange(bndry4.shape[0]), y=bndry4), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_bndry4 = go.Figure(data=go.Scatter(
+                # x=np.arange(bndry4.shape[0]), y=bndry4))
             st.plotly_chart(fig_bndry4)

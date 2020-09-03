@@ -42,9 +42,17 @@ def write(session):
             session.upBndryData = upbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_up = st.selectbox("UP Boundary Type: ", ('Z', 'Q'))
-            st.write(option_up)
-            fig_upbndry = go.Figure(data=go.Scatter(
-                x=np.arange(upbndry.shape[0]), y=upbndry))
+            # st.write(option_up)
+            
+            if option_up == "Z":
+                fig_upbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(upbndry.shape[0]), y=upbndry), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_upbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(upbndry.shape[0]), y=upbndry), 
+                                        layout=dict(title="Q[m^3/s]"))
+                                                    # x="hours[h]", y="Q[m^3/s]"))
             st.plotly_chart(fig_upbndry)
 
     if st.checkbox('2.2 Bottom Boundary'):
@@ -57,9 +65,17 @@ def write(session):
             session.botBndryData = botbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_bot = st.selectbox("BOT Boundary Type: ", ('Z', 'Q'))
-            st.write(option_bot)
-            fig_botbndry = go.Figure(data=go.Scatter(
-                x=np.arange(botbndry.shape[0]), y=botbndry))
+            # st.write(option_bot)
+            if option_bot == "Z":
+                fig_botbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(botbndry.shape[0]), y=botbndry), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_botbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(botbndry.shape[0]), y=botbndry), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_botbndry = go.Figure(data=go.Scatter(
+            #     x=np.arange(botbndry.shape[0]), y=botbndry))
             st.plotly_chart(fig_botbndry)
 
     if st.checkbox('2.3 Left Side Boundary'):
@@ -72,9 +88,17 @@ def write(session):
             session.leftBndryData = lbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_l = st.selectbox("LEFT Boundary Type: ", ('Z', 'Q'))
-            st.write(option_l)
-            fig_lbndry = go.Figure(data=go.Scatter(
-                x=np.arange(lbndry.shape[0]), y=lbndry))
+            # st.write(option_l)
+            if option_l == "Z":
+                fig_lbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(lbndry.shape[0]), y=lbndry), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_lbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(lbndry.shape[0]), y=lbndry), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_lbndry = go.Figure(data=go.Scatter(
+            #     x=np.arange(lbndry.shape[0]), y=lbndry))
             st.plotly_chart(fig_lbndry)
 
     if st.checkbox('2.4 Right Side Boundary'):
@@ -87,7 +111,15 @@ def write(session):
             session.rightBndryData = rbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             option_r = st.selectbox("RIGHT Boundary Type: ", ('Z', 'Q'))
-            st.write(option_r)
-            fig_rbndry = go.Figure(data=go.Scatter(
-                x=np.arange(rbndry.shape[0]), y=rbndry))
+            # st.write(option_r)
+            if option_r == "Z":
+                fig_rbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(rbndry.shape[0]), y=rbndry), 
+                                        layout=dict(title="Z[m]"))
+            else:
+                fig_rbndry = go.Figure(data=go.Scatter(
+                                            x=np.arange(rbndry.shape[0]), y=rbndry), 
+                                        layout=dict(title="Q[m^3/s]"))
+            # fig_rbndry = go.Figure(data=go.Scatter(
+                # x=np.arange(rbndry.shape[0]), y=rbndry))
             st.plotly_chart(fig_rbndry)

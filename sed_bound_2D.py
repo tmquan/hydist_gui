@@ -43,7 +43,8 @@ def write(session):
             session.fsUpBndryData = FSupbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             fig_FSupbndry = go.Figure(data=go.Scatter(
-                x=np.arange(FSupbndry.shape[0]), y=FSupbndry))
+                x=np.arange(FSupbndry.shape[0]), y=FSupbndry),
+                                      layout=dict(title="TSS[mg/l]"))
             st.plotly_chart(fig_FSupbndry)
 
     if st.checkbox('3.2 Bottom Sediment Boundary'):
@@ -57,7 +58,8 @@ def write(session):
             session.fsBotBndryData = FSbotbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             fig_FSbotbndry = go.Figure(data=go.Scatter(
-                x=np.arange(FSbotbndry.shape[0]), y=FSbotbndry))
+                x=np.arange(FSbotbndry.shape[0]), y=FSbotbndry),
+                                        layout=dict(title="TSS[mg/l"))
             st.plotly_chart(fig_FSbotbndry)
 
     if st.checkbox('3.3 Left Side Sediment Boundary'):
@@ -71,7 +73,8 @@ def write(session):
             session.fsLeftBndryData = FSlbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             fig_FSlbndry = go.Figure(data=go.Scatter(
-                x=np.arange(FSlbndry.shape[0]), y=FSlbndry))
+                x=np.arange(FSlbndry.shape[0]), y=FSlbndry),
+                                        layout=dict(title="TSS[mg/l]"))
             st.plotly_chart(fig_FSlbndry)
 
     if st.checkbox('3.4 Right Side Sediment Boundary'):
@@ -85,5 +88,6 @@ def write(session):
             session.fsRightBndryData = FSrbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
             fig_FSrbndry = go.Figure(data=go.Scatter(
-                x=np.arange(FSrbndry.shape[0]), y=FSrbndry))
+                x=np.arange(FSrbndry.shape[0]), y=FSrbndry),
+                                        layout=dict(title="TSS[mg/l]"))
             st.plotly_chart(fig_FSrbndry)

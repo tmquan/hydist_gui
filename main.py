@@ -32,6 +32,8 @@ import crit_tod
 import crit_toe
 import dm
 
+import dashboard
+
 import SessionState as ss
 
 
@@ -69,7 +71,6 @@ PAGES_params = OrderedDict({
     "Critical Factor of Safty Value " : crit_FS                         #1.114
 })
 
-
 def main():
     session_data_2D = ss.SessionState()
     session_tools = ss.SessionState()
@@ -79,13 +80,10 @@ def main():
 
     session = ss.get(data_2D = None, data_1D = None,
                      Parameters = None, Run = None,
-                     Tools = None) 
-    # session = ss.get(data_2D = session_data_2D, data_1D = session_data_1D,
-    #                  Parameters = session_params, Run = session_run,
-    #                  Tools = session_tools)   
+                     Tools = None)  
 
     st.sidebar.title("HYDIST")
-    option_page = st.sidebar.radio("",("Data 2D", "Data_1D", "Parameters", "Tools", "Run"))   
+    option_page = st.sidebar.radio("",("Data 2D", "Data 1D", "Parameters", "Tools", "Run", "Dashboard"))   
     
     if option_page == "Data 2D":
         data_2D_option = st.sidebar.radio("Input data 2D ",list(PAGES_2D.keys()))
@@ -121,7 +119,8 @@ def main():
             page.write(session_tools)
         session.Tools = session_tools
 
-
+    if option_page == "Dashboard":
+        dashboard.dashboard(session)
     # page = PAGES[selection]
     # " Go to", list(PAGES.keys())
     # with st.spinner("Loading Page ..."):
