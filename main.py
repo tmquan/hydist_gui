@@ -72,15 +72,18 @@ PAGES_params = OrderedDict({
 })
 
 def main():
-    session_data_2D = ss.SessionState()
-    session_tools = ss.SessionState()
-    session_data_1D = ss.SessionState()
-    session_run = ss.SessionState()
-    session_params = ss.SessionState()
+    session = ss.SessionState()
+    # session_data_2D = ss.SessionState()
+    # session_tools = ss.SessionState()
+    # session_data_1D = ss.SessionState()
+    # session_run = ss.SessionState()
+    # session_params = ss.SessionState()
 
-    session = ss.get(data_2D = None, data_1D = None,
-                     Parameters = None, Run = None,
-                     Tools = None)  
+    # session = ss.get(data_2D = None, data_1D = None,
+    #                  Parameters = None, Run = None,
+    #                  Tools = None)
+
+    session = ss.get()  
 
     st.sidebar.title("HYDIST")
     option_page = st.sidebar.radio("",("Data 2D", "Data 1D", "Parameters", "Tools", "Run", "Dashboard"))   
@@ -89,38 +92,38 @@ def main():
         data_2D_option = st.sidebar.radio("Input data 2D ",list(PAGES_2D.keys()))
         page = PAGES_2D[data_2D_option]
         with st.spinner("Loading Page ..."):
-            page.write(session_data_2D)
-        session.data_2D = session_data_2D
+            page.write(session)
+        # session.data_2D = session_data_2D
 
     if option_page == "Data 1D":
         data_1D_option = st.sidebar.radio("Input data 1D ",list(PAGES_1D.keys()))
         page = PAGES_1D[data_1D_option]
         with st.spinner("Loading Page ..."):
-            page.write(session_data_1D)
-        session.data_1D = session_data_1D
+            page.write(session)
+        # session.data_1D = session_data_1D
     
     if option_page == "Parameters":
         data_params_option = st.sidebar.radio("Input Prameters 2D ",list(PAGES_params.keys()))
         page = PAGES_params[data_params_option]
         with st.spinner("Loading Page ..."):
-            page.write(session_params)
-        session.Parameters = session_params
+            page.write(session)
+        # session.Parameters = session_params
 
 
     if option_page == "Run":
         page = PAGES["Run"]
         with st.spinner("Loading page ..."):
-            page.write(session_run)
-        session.Run = session_run
+            page.write(session)
+        # session.Run = session_run
 
     if option_page == "Tools":
         page = PAGES["Tools"]
         with st.spinner("Loading page ..."):    
-            page.write(session_tools)
-        session.Tools = session_tools
+            page.write(session)
+        # session.Tools = session_tools
 
     if option_page == "Dashboard":
-        dashboard.dashboard(session)
+        dashboard.write(session)
     # page = PAGES[selection]
     # " Go to", list(PAGES.keys())
     # with st.spinner("Loading Page ..."):

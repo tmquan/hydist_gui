@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(critFS = None)
+    # session = ss.get(critFS = None)
     st.title("2D Parameter page")
     crit_FS = st.text_input('9. Critical Factor of Safty Value : ','Add a value')
     #st.latex(r'''kg/m^3''')

@@ -51,10 +51,10 @@ def parse_grd(file_name, verbose=True):
 
 
 def write(session):
-    session = ss.get(
-        isStart = False, magnitudeScalar = None,
-        isProgress = False
-        )
+    # session = ss.get(
+    #     isStart = False, magnitudeScalar = None,
+    #     isProgress = False
+    #     )
     # start_date = st.date_input("Start date", datetime.date(2020, 01, 01))
     # start_time = st.time_input('Start time', datetime.time(00, 00))
     # stop_date = st.date_input("Stop date", datetime.date(2020, 12, 31))

@@ -26,11 +26,11 @@ def write(session):
     #   HYDROLOGY    BOUNDARIES                      #
     ##################################################
     st.latex('2.~Boundaries')
-    session = ss.get(
-        isUpBndry = False, upBndryData = None,
-        isBotBndry = False, botBndryData = None,
-        isLeftBndry = False, leftBndryData = None,
-        isRightBndry = False, rightBndryData = None)
+    # session = ss.get(
+    #     isUpBndry = False, upBndryData = None,
+    #     isBotBndry = False, botBndryData = None,
+    #     isLeftBndry = False, leftBndryData = None,
+    #     isRightBndry = False, rightBndryData = None)
 
     if st.checkbox('2.1 Upper Boundary'):
         st.subheader("Upper Boundary")

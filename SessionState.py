@@ -9,8 +9,7 @@ Usage
 >>> session_state.user_name
 ''
 >>> session_state.user_name = 'Mary'
->>> session_state.favorite_color
-'black'
+>>> session_state.favorite_color = 'black'
 
 Since you set user_name above, next time your script runs this will be the
 result:
@@ -43,6 +42,9 @@ class SessionState(object):
         """
         for key, val in kwargs.items():
             setattr(self, key, val)
+
+        
+
 
 
 def get(**kwargs):
@@ -101,7 +103,7 @@ def get(**kwargs):
             "Oh noes. Couldn't get your Streamlit Session object"
             'Are you doing something fancy with threads?')
 
-    # Got the session object! Now let's attach some state into it.
+    # Got the session object! Now let'  s attach some state into it.
 
     if not hasattr(this_session, '_custom_session_state'):
         this_session._custom_session_state = SessionState(**kwargs)

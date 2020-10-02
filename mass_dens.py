@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(massDensity = None)
+    # session = ss.get(massDensity = None)
     st.title("2D Parameter page")
     mass_dens = st.text_input('8. Mass density of water : ', 'Add a value')
     st.latex(r'''kg/m^3''')

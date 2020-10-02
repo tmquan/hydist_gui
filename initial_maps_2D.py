@@ -20,16 +20,27 @@ def parse_txt(filename, filetype='matrix'):
         array = np.transpose(np.loadtxt(filename))
         return array
 
+# @st.cache(suppress_st_warning=True)
+# def draw_matrix_map(data, session, attr_name, option):
+#     dataMap = parse_txt(data)
+#     session.attr_name = dataMap
+#     print(dataMap.shape)
+#     figDataMap = px.imshow(np.transpose(dataMap),
+#                                      color_continuous_scale=option,
+#                                      origin='lower',
+#                                      width=500)
+#     st.plotly_chart(figDataMap)
+
 
 def write(session):
     st.title("Data 2D page")
     # st.image("website/assets/logo.png", use_column_width=True)
-    session = ss.get(
-        isTopoMap = False, topoScalar = None, topoData = None,
-        isRoughMap = False, roughScalar = None, roughData = None,
-        isViscoMap = False, viscoScalar = None, viscoData = None,
-        isFwMap = False, fwScalar = None, fwData = None
-        )
+    # session = ss.get(
+    #     isTopoMap = False, topoScalar = None, topoData = None,
+    #     isRoughMap = False, roughScalar = None, roughData = None,
+    #     isViscoMap = False, viscoScalar = None, viscoData = None,
+    #     isFwMap = False, fwScalar = None, fwData = None
+    #     )
     st.latex('1.~Initial~Maps')
     ########################################################
     ###               INITIAL MAP                       ####
@@ -61,10 +72,12 @@ def write(session):
             session.topoData = map_topo
             print(map_topo.shape)
             fig_map_topo = px.imshow(np.transpose(map_topo),
+                                     labels=dict(color=" [m]"),
                                      color_continuous_scale=option_topo,
                                      origin='lower',
                                      width=500)
             st.plotly_chart(fig_map_topo)
+            # draw_matrix_map(data_topo, session, "topoData", option_topo)
 
     if st.checkbox('1.2 Roughness Map'):
         st.subheader("Roughness Map")
@@ -92,6 +105,7 @@ def write(session):
             session.roughData = map_roughness
             print(map_roughness.shape)
             fig_map_roughness = px.imshow(np.transpose(map_roughness),
+                                          # labels=dict(color=" (m)"),
                                           color_continuous_scale=option_roughness,
                                           origin='lower',
                                           width=500)
@@ -122,6 +136,7 @@ def write(session):
             print(map_viscosity.shape)
             session.viscoData = map_viscosity
             fig_map_viscosity = px.imshow(np.transpose(map_viscosity),
+                                          labels=dict(color="[m^2/s]"),
                                           color_continuous_scale=option_visco,
                                           origin='lower',
                                           width=500)

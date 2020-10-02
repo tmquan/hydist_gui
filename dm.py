@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(dm = None)
+    # session = ss.get(dm = None)
     st.title("2D Parameter page")
     dm = st.text_input('3. Mean diameter of particle : ', 'Add a value')
     st.latex(r'''m''')

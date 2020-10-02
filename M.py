@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(M = None)
+    # session = ss.get(M = None)
     st.title("2D Parameter page")
     M = st.text_input('6. Sediment size-depended coefficient : ', 'Add a value')
     #st.latex(r'''''')

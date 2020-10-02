@@ -27,11 +27,11 @@ def write(session):
     ###        SEDIMENT CONCENTRATION                    ###
     ########################################################
     st.latex('3. Sediment~Boundaries')
-    session = ss.get(
-        isFSUpBndry = False, fsUpBndryData = None,
-        isFSBotBndry = False, fsBotBndryData = None,
-        isFSLeftBndry = False, fsLeftBndryData = None,
-        isFSRightBndry = False, fsRightBndryData = None) 
+    # session = ss.get(
+    #     isFSUpBndry = False, fsUpBndryData = None,
+    #     isFSBotBndry = False, fsBotBndryData = None,
+    #     isFSLeftBndry = False, fsLeftBndryData = None,
+    #     isFSRightBndry = False, fsRightBndryData = None) 
     if st.checkbox('3.1 Upper Sediment Boundary'):
         st.subheader("Upper Sediment Boundary")
         session.isFSUpBndry = True

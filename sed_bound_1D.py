@@ -35,12 +35,12 @@ def write(session):
     #############################################
     ####            Sediment Boundaries     #####
     #############################################
-    session = ss.get(
-        isFSNo1Bndry = False, fsNo1BndryData = None,
-        isFSNo2Bndry = False, fsNo2BndryData = None,
-        isFSNo3Bndry = False, fsNo3BndryData = None,
-        isFSNo4Bndry = False, fsNo4BndryData = None
-        )
+    # session = ss.get(
+    #     isFSNo1Bndry = False, fsNo1BndryData = None,
+    #     isFSNo2Bndry = False, fsNo2BndryData = None,
+    #     isFSNo3Bndry = False, fsNo3BndryData = None,
+    #     isFSNo4Bndry = False, fsNo4BndryData = None
+    #     )
     st.latex('3.~Sediment~Boundaries')
     if st.checkbox('3.1 No.1 Sediment Boundary'):
         st.subheader("No.1 Sediment Boundary")

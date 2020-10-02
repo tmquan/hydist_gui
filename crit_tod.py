@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(critTod = None)
+    # session = ss.get(critTod = None)
     st.title("2D Parameter page")
     crit_tod = st.text_input('5. Critical bed shear stress for erosion at bottom : ', 'Add a value')
     st.latex(r'''Pa''')

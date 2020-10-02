@@ -32,12 +32,12 @@ def is_number(s):
 
 def write(session):
     st.title("Data 1D page")
-    session = ss.get(
-        isRiverNetworkMap = False, riverNetworkMap = None,
-        isCrossSectionMap = False, crossSectionMap = None,
-        isBedLevelMap = False, bedLevelMap = None,
-        isTributaryMap = False, tributaryMap = None,
-        isTributaryConnectionMap = False, tributaryConnectionMap = None)
+    # session = ss.get(
+    #     isRiverNetworkMap = False, riverNetworkMap = None,
+    #     isCrossSectionMap = False, crossSectionMap = None,
+    #     isBedLevelMap = False, bedLevelMap = None,
+    #     isTributaryMap = False, tributaryMap = None,
+    #     isTributaryConnectionMap = False, tributaryConnectionMap = None)
     st.latex('1.~Initial~Maps')
     ########################################################
     ####            Maps                                ####

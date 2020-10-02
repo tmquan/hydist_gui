@@ -36,11 +36,11 @@ def write(session):
     ###             Boundaries        ######
     ########################################
     st.latex('2.~Boundaries')
-    session = ss.get(
-        isNo1Bndry = False, no1BndryData = None,
-        isNo2Bndry = False, no2BndryData = None,
-        isNo3Bndry = False, no3BndryData = None,
-        isNo4Bndry = False, no4BndryData = None)
+    # session = ss.get(
+    #     isNo1Bndry = False, no1BndryData = None,
+    #     isNo2Bndry = False, no2BndryData = None,
+    #     isNo3Bndry = False, no3BndryData = None,
+    #     isNo4Bndry = False, no4BndryData = None)
     if st.checkbox('2.1 No.1 Boundary'):
         st.subheader("No.1 Boundary")
         session.isNo1Bndry = True

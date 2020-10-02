@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(Nuy = None)
+    # session = ss.get(Nuy = None)
     st.title("2D Parameter page")
     v = st.text_input('7. Kinematic viscosity coefficient : ', 'Add a value')
     st.latex(r'''m^2/s''')

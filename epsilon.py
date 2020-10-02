@@ -12,7 +12,7 @@ def is_number(s):
         return False
 
 def write(session):
-    session = ss.get(epsilon = None )
+    # session = ss.get(epsilon = None )
     st.title("2D Parameter page")
     epsilon = st.text_input('2. Void ratio of sediment : ', 'Add a value')
     if is_number(epsilon):
