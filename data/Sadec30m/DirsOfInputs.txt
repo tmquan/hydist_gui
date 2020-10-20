@@ -1,0 +1,14 @@
+topography Inputs/Sadec30m/bandodosau.txt
+visco_map Inputs/Sadec30m/bandohsnhotroiA.txt
+roughness_map Inputs/Sadec30m/bandohsnham.txt 
+friction_map Inputs/Sadec30m/bandoFw.txt
+boundary_type Inputs/Sadec30m/boundary_type.txt
+up Inputs/Sadec30m/bientren.txt
+down Inputs/Sadec30m/bienduoi.txt
+left Inputs/Sadec30m/bientrai.txt
+right Inputs/Sadec30m/bienphai.txt
+CC_u Inputs/Sadec30m/FS_bientren.txt
+CC_d Inputs/Sadec30m/FS_bienduoi.txt
+CC_l Inputs/Sadec30m/FS_bientrai.txt
+CC_r Inputs/Sadec30m/FS_bienphai.txt
+

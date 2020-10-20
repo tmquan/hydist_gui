@@ -1,1 +1,1 @@
-Inputs/TanChau10m/DirsOfInputs.txt
+Inputs/Sadec30m/DirsOfInputs.txt

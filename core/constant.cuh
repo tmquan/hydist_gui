@@ -1,1 +1,1 @@
-Inputs/TanChau10m/constant_TanChau10.cuh
+Inputs/Sadec30m/constant_Sadec30m.cuh
