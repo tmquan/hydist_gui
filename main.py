@@ -34,6 +34,8 @@ import dm
 
 import dashboard
 
+import uploadData
+
 import SessionState as ss
 
 
@@ -42,7 +44,8 @@ PAGES = OrderedDict({
     "Data_1D": data_1D,
     "Parameters": params,
     "Run": run,
-    "Tools": tools
+    "Tools": tools,
+    "Upload": uploadData
     #"Data": data
 })
 
@@ -86,8 +89,13 @@ def main():
     session = ss.get()  
 
     st.sidebar.title("HYDIST")
-    option_page = st.sidebar.radio("",("Data 2D", "Data 1D", "Parameters", "Tools", "Run", "Dashboard"))   
+    option_page = st.sidebar.radio("",("Upload Data", "Data 2D", "Data 1D", "Parameters", "Tools", "Run", "Dashboard"))   
     
+    if option_page == "Upload Data":
+        page = PAGES["Upload"]
+        with st.spinner("Loading page ..."):    
+            page.write(session)
+
     if option_page == "Data 2D":
         data_2D_option = st.sidebar.radio("Input data 2D ",list(PAGES_2D.keys()))
         page = PAGES_2D[data_2D_option]
