@@ -4,7 +4,7 @@ import zipfile
 
 # import plotly_express as px
 # import numpy as np
-from data_2D import *
+# from data_2D import *
 import os
 import glob
 from natsort import natsorted
