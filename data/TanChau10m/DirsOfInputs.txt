@@ -3,10 +3,10 @@ visco_map Inputs/TanChau10m/bandohsnhotroiA.txt
 roughness_map Inputs/TanChau10m/bandohsnham.txt 
 friction_map Inputs/TanChau10m/bandoFw.txt
 boundary_type Inputs/TanChau10m/boundary_type.txt
-up Inputs/TanChau10m/bientren_Q_TC1999.txt
+up Inputs/TanChau10m/bientren.txt
 down Inputs/TanChau10m/bienduoi.txt
-left Inputs/TanChau10m/bientrai_Z_KX1999.txt
-right Inputs/TanChau10m/bienphai_Z_1999.txt
+left Inputs/TanChau10m/bientrai.txt
+right Inputs/TanChau10m/bienphai.txt
 CC_u Inputs/TanChau10m/FS_bientren.txt
 CC_d Inputs/TanChau10m/FS_bienduoi.txt
 CC_l Inputs/TanChau10m/FS_bientrai.txt
