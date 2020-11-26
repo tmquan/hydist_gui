@@ -51,7 +51,7 @@ CC_r = np.transpose(np.loadtxt(Dirs['CC_r']))
 blist = [bc_up, bc_down, bc_left, bc_right]
 # print blist[ np.where(boundary_type != 0) [0] [0] ]
 total_time = len(blist[ np.where(boundary_type != 0) [0] [0] ] ) / (np.count_nonzero(boundary_type[np.where(boundary_type != 0)[0][0]]))
-print(total_time)
+print total_time
 
 bienQ = np.zeros((4,), dtype=np.int32)
 #boundary_type:
@@ -63,7 +63,7 @@ bienQ = np.zeros((4,), dtype=np.int32)
 # danh dau bienQ de xac dinh xem bien la bien luu luong hay khong, neu la bien luu luong
 # thi se interprete dieu kien bien khac di
 bienQ[np.where(boundary_type == 2)[0]] = 1
-print(bienQ)
+print bienQ
 
 h = np.loadtxt(Dirs['topography'])
 h = np.transpose(h)

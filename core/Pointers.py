@@ -14,7 +14,7 @@ class Pointers:
         self.device_only_ptrs = {}
         if dtype == np.float32:
             DOUBLE_SIZE = 4
-        for key, value in kwargs.items():            
+        for key, value in kwargs.iteritems():            
             if type(value[0]) == np.ndarray and type(value[0, 0]) == np.float64:
                 value = value.astype(dtype)
             if type(value[0]) == np.float64:
@@ -32,7 +32,7 @@ class Pointers:
     # allocate corresponding arrays from host to device
     def alloc(self):
         # allocate memory on device for pointers that that correspondance in host
-        for key in list(self.host_ptrs.keys()):
+        for key in self.host_ptrs.keys():
             host_ptr = self.host_ptrs[key]
             #print key, host_ptr.nbytes
             self.arg_list[key] = cuda.mem_alloc(host_ptr.nbytes)
@@ -77,7 +77,7 @@ class Pointers:
 
 
     def add_host_pts(self, **kwargs):
-        for key, value in kwargs.items():       
+        for key, value in kwargs.iteritems():       
             if type(value[0]) == np.ndarray and type(value[0, 0]) == np.float64:
                 value = value.astype(dtype)
             if type(value[0]) == np.float64:
@@ -116,7 +116,7 @@ class Pointers:
     def toDevice(self, copyList=None):
         # assert length of the 2 list are same here
         if copyList == None:
-            for key in list(self.arg_list.keys()):
+            for key in self.arg_list.keys():
                 source = self.host_ptrs[key]
                 des = self.arg_list[key]
                 # assert des is non zero here
@@ -132,7 +132,7 @@ class Pointers:
     # copy back results to host: retrieve one array or all array
     def toHost(self, keyList=None, all=False):
         if keyList == None :
-            for key, value in self.host_ptrs.items():
+            for key, value in self.host_ptrs.iteritems():
                 des = value
                 source = self.arg_list[key]
                 cuda.memcpy_dtoh(des, source)
@@ -146,7 +146,7 @@ class Pointers:
 
     #extract some particular array to validate
     def extract(self, argmap):
-        for key, value in argmap.items():
+        for key, value in argmap.iteritems():
             if key in self.arg_list:
                 source = self.arg_list[key]
                 # print value
@@ -155,7 +155,7 @@ class Pointers:
 
     # extract on device only memory, this is for debugging Thomas algorithm
     def debug(self, keyMap):
-        for key, des in keyMap.items():
+        for key, des in keyMap.iteritems():
             source = self.device_only_ptrs[key]
             cuda.memcpy_dtoh(des, source)
 
@@ -163,23 +163,23 @@ class Pointers:
 class PointersStruct:
     def __init__(self, ptrList, struct_ptr, structtype='ARG'):
         if structtype == 'ARG':
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[0])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[0])))
             struct_ptr = int (struct_ptr) + 4
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[1])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[1])))
             struct_ptr = int (struct_ptr) + 4
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[2])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[2])))
             struct_ptr = int (struct_ptr) + DOUBLE_SIZE
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[3])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[3])))
             struct_ptr = int (struct_ptr) + DOUBLE_SIZE
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[4])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[4])))
             struct_ptr = int (struct_ptr) + DOUBLE_SIZE
-            cuda.memcpy_htod(int(struct_ptr), memoryview(np.int32(ptrList[5])))
+            cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.int32(ptrList[5])))
             struct_ptr = int (struct_ptr) + DOUBLE_SIZE
             #print np.int32(ptrList[1])
             for value in ptrList[6:]:
-                cuda.memcpy_htod(int(struct_ptr), memoryview(np.intp(int(value))))
+                cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.intp(int(value))))
                 struct_ptr = int (struct_ptr) + np.intp(0).nbytes
         else:
             for value in ptrList:
-                cuda.memcpy_htod(int(struct_ptr), memoryview(np.intp(int(value))))
+                cuda.memcpy_htod(int(struct_ptr), np.getbuffer(np.intp(int(value))))
                 struct_ptr = int (struct_ptr) + np.intp(0).nbytes

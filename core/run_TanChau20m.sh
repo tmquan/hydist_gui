@@ -7,6 +7,6 @@ ln -s Inputs/TanChau20m/DirsOfInputs.txt DirsOfInputs.txt
 echo "================================================"
 cat DirsOfInputs.txt
 echo "================================================"
-python rep.py --hour=500 --sediment=1 --bed_change=1 --pickup_dirs=Inputs/TanChau20m 
-#|& tee -a log_TanChau20m.txt
+python rep.py --hour=500 --sediment=10 --bed_change=20 --pickup_dirs=Inputs/TanChau20m 
+|& tee -a log_TanChau20m.txt
 echo "================================================"

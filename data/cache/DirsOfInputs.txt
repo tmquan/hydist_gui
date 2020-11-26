@@ -1,0 +1,13 @@
+topography cache/bandodosau.txt
+visco_map cache/bandohsnhotroiA.txt
+roughness_map cache/bandohsnham.txt 
+friction_map cache/bandoFw.txt
+boundary_type cache/boundary_type.txt
+up cache/bientren.txt
+down cache/bienduoi.txt
+left cache/bientrai.txt
+right cache/bienphai.txt
+CC_u cache/FS_bientren.txt
+CC_d cache/FS_bienduoi.txt
+CC_l cache/FS_bientrai.txt
+CC_r cache/FS_bienphai.txt

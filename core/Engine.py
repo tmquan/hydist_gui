@@ -6,7 +6,7 @@ Created by Huong Nguyen
 '''
 
 
-
+from __future__ import division
 import numpy as np
 import math as mth
 import os
@@ -82,10 +82,10 @@ def hydraulic_Calculation(Tmax, pointers, arg_struct_ptr, arr_struct_ptr, supmod
 
 
 #----------------------------------------------set ups kernels arguments-----------------------------------------------------
-    print("Simulation time = ", int(Tmax) // 3600, "hours")
-    print("N, M : ",  N," ", M)
+    print "Simulation time = ", int(Tmax) // 3600, "hours"
+    print "N, M : ",  N," ", M
     t = t_start
-    print("hour: ",  str(0).zfill(4), " at ", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+    print "hour: ",  str(0).zfill(4), " at ", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     channel = kenhhepd or kenhhepng
 
 
@@ -265,7 +265,7 @@ def hydraulic_Calculation(Tmax, pointers, arg_struct_ptr, arr_struct_ptr, supmod
     #----------------
 
         if debug:
-            print(t)
+            print t
 
             pointers.extract({"u": gpu_u, "v" : gpu_v, "z" : gpu_z, "t_z" : gpu_tz, "t_u" : gpu_tu, "t_v": gpu_tv, "Htdu": gpu_htdu})
 #             plt.figure(figsize=(10, 10))
@@ -390,7 +390,7 @@ def hydraulic_Calculation(Tmax, pointers, arg_struct_ptr, arr_struct_ptr, supmod
                 
 
         if debug:
-            print(t)
+            print t
 
             pointers.extract({'tFS' : FS, "u": gpu_u, "v" : gpu_v, "z" : gpu_z, "t_z" : gpu_tz, "t_u" : gpu_tu, "t_v": gpu_tv, "Htdu": gpu_htdu})
             # plt.figure(figsize=(10, 10))
@@ -421,9 +421,9 @@ def hydraulic_Calculation(Tmax, pointers, arg_struct_ptr, arr_struct_ptr, supmod
         if int(t) % interval == 0 and t - int(t) == 0:
             pointers.extract({"u": gpu_u, "v" : gpu_v, "z" : gpu_z, 'FS' : FS, 'dH': dH}) 
             ctx.synchronize()
-            print("hour: ",  str(int(t) // 3600).zfill(4), " at ", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+            print "hour: ",  str(int(t) // 3600).zfill(4), " at ", datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             if np.isnan(gpu_u).any() or np.isnan(gpu_v).any() or np.isnan(gpu_z).any():
-                print("Nan values encountered at t = {}".format(int(t)))
+                print "Nan values encountered at t = {}".format(int(t))
                 plt.figure(figsize=(10, 10))
                 plt.imshow(gpu_u)
                 plt.show()

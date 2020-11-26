@@ -5,7 +5,7 @@ Created by Huong Nguyen
 
 '''
 
-
+from __future__ import division
 
 import timeit
 
@@ -151,7 +151,7 @@ def main():
                                 bed_change_start=bedchange_start)
     stop_time = timeit.default_timer()
     # print stop_time - start_time
-    print("total running time of ", hours, "hours is ",  stop_time - start_time)
+    print "total running time of ", hours, "hours is ",  stop_time - start_time
     ctx.detach()
 
 main()
