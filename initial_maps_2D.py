@@ -1,3 +1,5 @@
+import os
+from cStringIO import StringIO
 import streamlit as st
 import numpy as np
 import plotly_express as px
@@ -66,9 +68,12 @@ def write(session):
         st.write('Your Scaler is :  ' + option_topo)
         session.topoScalar = option_topo
         dat_topo = st.file_uploader("Upload Topological Map", type="txt")
-        if dat_topo:
-            # Process you file here
-            map_topo = parse_txt(dat_topo, filetype='matrix')
+        dat_file = 'data/cache/bandodosau.txt'
+        if dat_topo is not None:
+            with open(dat_file, 'w') as writer:
+                writer.write('%s' % (dat_topo.getvalue()))
+        if os.path.exists(dat_file):
+            map_topo = parse_txt(dat_file, filetype='matrix')
             session.topoData = map_topo
             print(map_topo.shape)
             fig_map_topo = px.imshow(np.transpose(map_topo),
