@@ -20,13 +20,23 @@ import SessionState as ss
 def command_service():
     name = multiprocessing.current_process().name
     print(name, 'Starting')
-    cmd = 'sh run_TanChau20m.sh'
+    cmd = 'sh run_Sadec30m.sh'
     print(cmd)
     os.system(cmd)
     time.sleep(1)
     print(name, 'Exiting')
 
-
+def parse_txt(filename, filetype='matrix'):
+    if filetype == 'matrix':
+        mat = np.loadtxt(filename)
+        mat = np.transpose(mat)
+        mat = np.flip(mat, 1)
+        mat = np.pad(mat, ((1, 2), (1, 2)), 'edge')
+        print(filename, mat.shape)
+        return mat
+    elif filetype == 'boundary':
+        array = np.transpose(np.loadtxt(filename))
+        return array
 ######################################################################
 def parse_dat(file_name, verbose=True):
     if verbose: print(file_name)
@@ -49,6 +59,12 @@ def parse_grd(file_name, verbose=True):
     if verbose: print(grd.shape)
     return grd
 
+def is_number(s):
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
 
 def write(session):
     # session = ss.get(
@@ -92,7 +108,7 @@ def write(session):
     #     st.write('*Bedchange starts from *', bedchange, 'hours')
     # except:
     #     st.write('*Not a number !!! try again !!*')
-
+    """
     hours = st.slider('hour', 1, 1000, 10)
     st.write('Simulated hours', hours)
 
@@ -101,94 +117,83 @@ def write(session):
 
     bedchange = st.slider('bedchange', 1, 1000, 10)
     st.write('Bedchange starts from', bedchange)
+    """
+    hours = st.text_input('Simulated hours : ', '500')
+    if is_number(hours):
+        st.write('*Total hours is *', hours, '*hrs*')
+    else:
+        st.write('*Not a number !!! try again !!*') 
 
-    dimy = 981
-    dimx = 845
-    mag = -1*np.ones((dimy, dimx))
+    sediment = st.text_input('Sediment starts from: ', '10')
+    if is_number(sediment):
+        st.write('*Sediment starts from *', sediment, '*hr*')
+    else:
+        st.write('*Not a number !!! try again !!*') 
 
-    
+    bedchange = st.text_input('Bedchange starts from: ', '20')
+    if is_number(bedchange):
+        st.write('*Bedchange starts from *', bedchange, '*hr*')
+    else:
+        st.write('*Not a number !!! try again !!*') 
 
-    if st.button('Start'):
-        session.isStart = True
-        option_mag = st.selectbox("Color scaler for magnitude ", (
-            'aggrnyl', 'agsunset', 'blackbody', 'bluered', 'blues', 'blugrn', 'bluyl', 'brwnyl',
-            'bugn', 'bupu', 'burg', 'burgyl', 'cividis', 'darkmint', 'electric', 'emrld',
-            'gnbu', 'greens', 'greys', 'hot', 'inferno', 'jet', 'magenta', 'magma',
-            'mint',        'orrd',        'oranges',     'oryel',       'peach',       'pinkyl',      'plasma',      'plotly3',
-            'pubu',        'pubugn',      'purd',        'purp',        'purples',     'purpor',      'rainbow',     'rdbu',
-            'rdpu',        'redor',       'reds',        'sunset',      'sunsetdark',  'teal',        'tealgrn',     'viridis',
-            'ylgn',        'ylgnbu',      'ylorbr',      'ylorrd',      'algae',       'amp',         'deep',        'dense',
-            'gray',        'haline',      'ice',         'matter',      'solar',       'speed',       'tempo',       'thermal',
-            'turbid',      'armyrose',    'brbg',        'earth',       'fall',        'geyser',      'prgn',        'piyg',
-            'picnic',      'portland',    'puor',        'rdgy',        'rdylbu',      'rdylgn',      'spectral',    'tealrose',
-            'temps',       'tropic',      'balance',     'curl',        'delta',       'edge',        'hsv',         'icefire',
-            'phase',       'twilight',    'mrybm',       'mygbm'
-        ))
-        st.write('Your Scaler is :  ' + option_mag)
-        session.magnitudeScalar = option_mag
-        fig_mag = px.imshow(mag, 
-                            color_continuous_scale=option_mag,
-                            # color_continuous_midpoint=0.5,
-                            range_color=(0, 1),
-                            origin='lower',
-                            width=435)
-        fig_fix = st.plotly_chart(fig_mag)
+    #dimy = 981
+    #dimx = 845
+    #mag = -1*np.ones((dimy, dimx))
+
+    dat_topo_file = 'data/cache/bandodosau.txt'
+    if os.path.exists(dat_topo_file):
+        map_topo = parse_txt(dat_topo_file, filetype='matrix')
+        session.topoData = map_topo
+        print(map_topo.shape)
+        dimy, dimx = map_topo.shape
+        mag = -1*np.ones((dimy, dimx))
+
+            # st.image(mag)
+            # st.image(mag)
+    if st.checkbox('Run simulation'):
+        fig = px.imshow(mag, color_continuous_scale='Blues')
+        fig = st.plotly_chart(fig)
 
         # service = multiprocessing.Process(name='command_service', target=command_service)
         # service.start()
-        if st.button("Run"):
-        # if st.checkbox('Progress'):
-            session.isProgress = True
-            status_text = st.empty()
-            service = multiprocessing.Process(name='command_service', target=command_service)
-            service.start()
-            if st.button("Stop"):
-                service.terminate()
-            for hour in range(hours):
-                # # status_text.text("%i simulated hours complete" % hour)
-                # # time.sleep(0.05)
-                # vth_dir = 'core/Outputs/TanChau10m/velocity/VTH/'
-                # # z_dir = 'result/velocity/Z/'
+        
+        status_text = st.empty()
+        for hour in range(500):
+            
+            # time.sleep(0.05)
+            vth_dir = 'core/Outputs/cache/velocity/VTH/'
+            # z_dir = 'result/velocity/Z/'
 
-                # vth_files = natsorted(glob.glob(os.path.join(vth_dir, '*.data')))
-                # # print(vth_files)
-                # # z_files = natsorted(glob.glob(os.path.join(z_dir, '*.grd')))
+            u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u_*.npy')))
+            v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v_*.npy')))
 
-                # vth_file = vth_files[hour]
-                # status_text.text("%i simulated hours complete, %s" % (hour, vth_file))
-                # # Read data from vth_file
-                # vth_dat = parse_dat(vth_file)
-                # # Take the magnitude
-                # mag = vth_dat[:,3]
-                # print(mag.shape)
-                # mag = mag.reshape(dimy, dimx)+hour
-                vth_dir = 'core/Outputs/TanChau20m/velocity/VTH/'
-                u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u*')))
-                v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v*')))
-                z_files = natsorted(glob.glob(os.path.join(vth_dir, 'z*')))
+            u = np.load(u_files[hour])
+            v = np.load(v_files[hour])
+            n, m = u.shape
+            x, y = np.mgrid[0:n, 0:m]
 
-                u_file = u_files[hour]
-                v_file = v_files[hour]
-                z_file = z_files[hour]
-                u = np.load(u_file).transpose()
-                v = np.load(v_file).transpose()
-                y, x = np.meshgrid(np.arange(0, dimy, 1), np.arange(0, dimx, 1))
-                time.sleep(2)
-                mag = np.sqrt(u**2+v**2)
-                fig_mag = px.imshow(mag, 
-                                color_continuous_scale=option_mag,
-                                # color_continuous_midpoint=0.5,
-                                range_color=(0, 1),
-                                origin='lower',
-                                width=435)
-                fig_fix.plotly_chart(fig_mag)
+            print(u.shape, v.shape)
+            status_text.text("%i simulated hours complete %s, %s" % (hour, 
+                u_files[hour].split('/')[-1], 
+                v_files[hour].split('/')[-1],
+                ))
+            """
+            vth_files = natsorted(glob.glob(os.path.join(vth_dir, '*.data')))
+            # print(vth_files)
+            # z_files = natsorted(glob.glob(os.path.join(z_dir, '*.grd')))
 
-                # fig_vth = ff.create_quiver(x, y, u, v,
-                #            scale=.25,
-                #            arrow_scale=.4,
-                #            name='quiver',
-                #            line_width=1)
-
-                # fig_vth.plotly_chart(fig_vth)
-                print(u.shape, v.shape, x.shape, y.shape)
-                status_text.text("%i simulated hours complete, \n%s \n%s \n%s" % (hour, u_file, v_file, z_file))
+            vth_file = vth_files[hour]
+            status_text.text("%i simulated hours complete, %s" % (hour, vth_file))
+            # Read data from vth_file
+            vth_dat = parse_dat(vth_file)
+            # Take the magnitude
+            mag = vth_dat[:,3]
+            print(mag.shape)
+            mag = mag.reshape(dimy, dimx)+hour
+ 
+            fig = px.imshow(mag, color_continuous_scale='Blues')
+            # fig.update_layout({"data": mag})
+            # fig.Image = mag
+            fig.plotly_chart(fig)
+            # st.image(mag)
+            """
