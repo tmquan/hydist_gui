@@ -68,12 +68,12 @@ def write(session):
         st.write('Your Scaler is :  ' + option_topo)
         session.topoScalar = option_topo
         dat_topo = st.file_uploader("Upload Topological Map", type="txt")
-        dat_file = 'data/cache/bandodosau.txt'
+        dat_topo_file = 'data/cache/bandodosau.txt'
         if dat_topo is not None:
-            with open(dat_file, 'w') as writer:
+            with open(dat_topo_file, 'w') as writer:
                 writer.write('%s' % (dat_topo.getvalue()))
-        if os.path.exists(dat_file):
-            map_topo = parse_txt(dat_file, filetype='matrix')
+        if os.path.exists(dat_topo_file):
+            map_topo = parse_txt(dat_topo_file, filetype='matrix')
             session.topoData = map_topo
             print(map_topo.shape)
             fig_map_topo = px.imshow(np.transpose(map_topo),
@@ -104,9 +104,12 @@ def write(session):
         st.write('Your Scaler is :  ' + option_roughness)
         session.roughScalar = option_roughness
         dat_roughness = st.file_uploader("Upload Roughness Map", type="txt")
-        if dat_roughness:
-            # Process you file here
-            map_roughness = parse_txt(dat_roughness, filetype='matrix')
+        dat_roughness_file = 'data/cache/bandodohsnham.txt'
+        if dat_roughness is not None:
+            with open(dat_roughness_file, 'w') as writer:
+                writer.write('%s' % (dat_roughness.getvalue()))
+        if os.path.exists(dat_roughness_file):
+            map_roughness = parse_txt(dat_roughness_file, filetype='matrix')
             session.roughData = map_roughness
             print(map_roughness.shape)
             fig_map_roughness = px.imshow(np.transpose(map_roughness),
@@ -136,8 +139,12 @@ def write(session):
         st.write('Your Scaler is :  ' + option_visco)
         session.viscoScalar = option_visco
         dat_viscosity = st.file_uploader("Upload Viscosity Map", type="txt")
-        if dat_viscosity:
-            map_viscosity = parse_txt(dat_viscosity, filetype='matrix')
+        dat_viscosity_file = 'data/cache/bandohesonhotroiA.txt'
+        if dat_viscosity is not None:
+            with open(dat_viscosity_file, 'w') as writer:
+                writer.write('%s' % (dat_viscosity.getvalue()))
+        if os.path.exists(dat_viscosity_file):
+            map_viscosity = parse_txt(dat_viscosity_file, filetype='matrix')
             print(map_viscosity.shape)
             session.viscoData = map_viscosity
             fig_map_viscosity = px.imshow(np.transpose(map_viscosity),
