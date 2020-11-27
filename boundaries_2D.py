@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import numpy as np
 import plotly_express as px
@@ -8,7 +9,7 @@ import SessionState as ss
 #     html_string = f.read()
 
 
-def parse_txt(filename, filetype='matrix'):
+def parse_txt(filename, filetype='boundary'):
     if filetype == 'matrix':
         mat = np.loadtxt(filename)
         mat = np.transpose(mat)
@@ -36,8 +37,12 @@ def write(session):
         st.subheader("Upper Boundary")
         session.isUpBndry = True
         dat_upbndry = st.file_uploader("Upload Upper Boundary", type='txt')
-        if dat_upbndry:
-            upbndry = parse_txt(dat_upbndry, filetype='boundary')
+        dat_upbndry_file = 'data/cache/bientren.txt'
+        if dat_upbndry is not None:
+            with open(dat_upbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_upbndry.getvalue()))
+        if os.path.exists(dat_upbndry_file):
+            upbndry = parse_txt(dat_upbndry_file, filetype='boundary')
             print(upbndry.shape)
             session.upBndryData = upbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -59,8 +64,12 @@ def write(session):
         st.subheader("Bottom Boundary")
         session.isBotBndry = True
         dat_botbndry = st.file_uploader("Upload Bottom Boundary", type='txt')
-        if dat_botbndry:
-            botbndry = parse_txt(dat_botbndry, filetype='boundary')
+        dat_botbndry_file = 'data/cache/bienduoi.txt'
+        if dat_botbndry is not None:
+            with open(dat_botbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_botbndry.getvalue()))
+        if os.path.exists(dat_botbndry_file):
+            botbndry = parse_txt(dat_botbndry_file, filetype='boundary')
             print(botbndry.shape)
             session.botBndryData = botbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -82,8 +91,12 @@ def write(session):
         st.subheader("Left Side Boundary")
         session.isLeftBndry = True
         dat_lbndry = st.file_uploader("Upload Left Side Boundary", type='txt')
-        if dat_lbndry:
-            lbndry = parse_txt(dat_lbndry, filetype='boundary')
+        dat_lbndry_file = 'data/cache/bientrai.txt'
+        if dat_lbndry is not None:
+            with open(dat_lbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_lbndry.getvalue()))
+        if os.path.exists(dat_lbndry_file):
+            lbndry = parse_txt(dat_lbndry_file, filetype='boundary')
             print(lbndry.shape)
             session.leftBndryData = lbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -105,8 +118,12 @@ def write(session):
         st.subheader("Right Side Boundary")
         session.isRightBndry = True
         dat_rbndry = st.file_uploader("Upload Right Side Boundary", type='txt')
-        if dat_rbndry:
-            rbndry = parse_txt(dat_rbndry, filetype='boundary')
+        dat_rbndry_file = 'data/cache/bienphai.txt'
+        if dat_rbndry is not None:
+            with open(dat_rbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_rbndry.getvalue()))
+        if os.path.exists(dat_rbndry_file):
+            rbndry = parse_txt(dat_rbndry_file, filetype='boundary')
             print(rbndry.shape)
             session.rightBndryData = rbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):

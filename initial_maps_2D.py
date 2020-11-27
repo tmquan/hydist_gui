@@ -104,7 +104,7 @@ def write(session):
         st.write('Your Scaler is :  ' + option_roughness)
         session.roughScalar = option_roughness
         dat_roughness = st.file_uploader("Upload Roughness Map", type="txt")
-        dat_roughness_file = 'data/cache/bandodohsnham.txt'
+        dat_roughness_file = 'data/cache/bandohsnham.txt'
         if dat_roughness is not None:
             with open(dat_roughness_file, 'w') as writer:
                 writer.write('%s' % (dat_roughness.getvalue()))
@@ -139,7 +139,7 @@ def write(session):
         st.write('Your Scaler is :  ' + option_visco)
         session.viscoScalar = option_visco
         dat_viscosity = st.file_uploader("Upload Viscosity Map", type="txt")
-        dat_viscosity_file = 'data/cache/bandohesonhotroiA.txt'
+        dat_viscosity_file = 'data/cache/bandohsnhotroiA.txt'
         if dat_viscosity is not None:
             with open(dat_viscosity_file, 'w') as writer:
                 writer.write('%s' % (dat_viscosity.getvalue()))
@@ -174,8 +174,12 @@ def write(session):
         st.write('Your Scaler is :  ' + option_fw)
         session.fwScalar = option_fw
         dat_fw = st.file_uploader("Upload Fw Map", type='txt')
-        if dat_fw:
-            map_fw = parse_txt(dat_fw, filetype='matrix')
+        dat_fw_file = 'data/cache/bandoFw.txt'
+        if dat_fw is not None:
+            with open(dat_fw_file, 'w') as writer:
+                writer.write('%s' % (dat_fw.getvalue()))
+        if os.path.exists(dat_fw_file):
+            map_fw = parse_txt(dat_fw_file, filetype='matrix')
             print(map_fw.shape)
             session.fwData = map_fw
             fig_map_fw = px.imshow(np.transpose(map_fw),

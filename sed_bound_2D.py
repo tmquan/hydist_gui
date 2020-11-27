@@ -37,8 +37,12 @@ def write(session):
         session.isFSUpBndry = True
         dat_FSupbndry = st.file_uploader(
             "Upload Upper Sediment Boundary", type='txt')
-        if dat_FSupbndry:
-            FSupbndry = parse_txt(dat_FSupbndry, filetype='boundary')
+        dat_FSupbndry_file = 'data/cache/FS_bientren.txt'
+        if dat_FSupbndry is not None:
+            with open(dat_FSupbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_FSupbndry.getvalue()))
+        if os.path.exists(dat_FSupbndry_file):
+            FSupbndry = parse_txt(dat_FSupbndry_file, filetype='boundary')
             print(FSupbndry.shape)
             session.fsUpBndryData = FSupbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -52,8 +56,12 @@ def write(session):
         session.isFSBotBndry = True
         dat_FSbotbndry = st.file_uploader(
             "Upload Bottom Sediment Boundary", type='txt')
-        if dat_FSbotbndry:
-            FSbotbndry = parse_txt(dat_FSbotbndry, filetype='boundary')
+        dat_FSbotbndry_file = 'data/cache/FS_bienduoi.txt'
+        if dat_FSbotbndry is not None:
+            with open(dat_FSbotbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_FSbotbndry.getvalue()))
+        if os.path.exists(dat_FSbotbndry_file):
+            FSbotbndry = parse_txt(dat_FSbotbndry_file, filetype='boundary')
             print(FSbotbndry.shape)
             session.fsBotBndryData = FSbotbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -67,8 +75,12 @@ def write(session):
         session.isFSLeftBndry = True
         dat_FSlbndry = st.file_uploader(
             "Upload Left Side Sediment Boundary", type='txt')
-        if dat_FSlbndry:
-            FSlbndry = parse_txt(dat_FSlbndry, filetype='boundary')
+        dat_FSlbndry_file = 'data/cache/FS_bientrai.txt'
+        if dat_FSlbndry is not None:
+            with open(dat_FSlbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_FSlbndry.getvalue()))
+        if os.path.exists(dat_FSlbndry_file):
+            FSlbndry = parse_txt(dat_FSlbndry_file, filetype='boundary')
             print(FSlbndry.shape)
             session.fsLeftBndryData = FSlbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
@@ -82,8 +94,12 @@ def write(session):
         session.isFSRightBndry = True
         dat_FSrbndry = st.file_uploader(
             "Upload Right Side Sediment Boundary", type='txt')
-        if dat_FSrbndry:
-            FSrbndry = parse_txt(dat_FSrbndry, filetype='boundary')
+        dat_FSrbndry_file = 'data/cache/FS_bienphai.txt'
+        if dat_FSrbndry is not None:
+            with open(dat_FSrbndry_file, 'w') as writer:
+                writer.write('%s' % (dat_FSrbndry.getvalue()))
+        if os.path.exists(dat_FSrbndry_file):
+            FSrbndry = parse_txt(dat_FSrbndry_file, filetype='boundary')
             print(FSrbndry.shape)
             session.fsRightBndryData = FSrbndry
             # if st.selectbox("Boundary Type: ",('Z','Q')):
