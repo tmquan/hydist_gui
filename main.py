@@ -36,6 +36,11 @@ import dashboard
 
 import uploadData
 
+#PAGES_rf
+import interval_time
+import critFS
+import Tolerance
+
 import SessionState as ss
 
 
@@ -74,6 +79,12 @@ PAGES_params = OrderedDict({
     "Critical Factor of Safty Value " : crit_FS                         #1.114
 })
 
+PAGES_rf = ({
+    "Calculating every ... ": interval_time,
+    "Critical Factor of Safety ": critFS,
+    "Tolerance of Convergence Algorithm": Tolerance
+    })
+
 def main():
     session = ss.SessionState()
     # session_data_2D = ss.SessionState()
@@ -89,7 +100,7 @@ def main():
     session = ss.get()  
 
     st.sidebar.title("HYDIST")
-    option_page = st.sidebar.radio("",("Upload Data", "Data 2D", "Data 1D", "Parameters", "Tools", "Run", "Dashboard"))   
+    option_page = st.sidebar.radio("",("Upload Data", "Data 2D", "Data 1D", "Parameters", "River-bank Failure", "Tools", "Run", "Dashboard"))   
     
     if option_page == "Upload Data":
         page = PAGES["Upload"]
@@ -117,6 +128,11 @@ def main():
             page.write(session)
         # session.Parameters = session_params
 
+    if option_page == "River-bank Failure":
+        data_rf_option = st.sidebar.radio("Input River-bank Failure Properties ",list(PAGES_rf.keys()))
+        page = PAGES_rf[data_rf_option]
+        with st.spinner("Loading Page ..."):
+            page.write(session)
 
     if option_page == "Run":
         page = PAGES["Run"]
