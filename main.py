@@ -133,7 +133,7 @@ def main():
         page = PAGES_rf[data_rf_option]
         with st.spinner("Loading Page ..."):
             page.write(session)
-
+    
     if option_page == "Run":
         page = PAGES["Run"]
         with st.spinner("Loading page ..."):
