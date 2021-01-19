@@ -82,7 +82,7 @@ def write(session):
             print(map_bed.shape)
             session.bedLevelMap = map_bed
             #fig_map_bed = go.Figure(data=go.Scatter(x=np.arange(dat_bed.shape[3]), y=dat_bed[4,:]]))
-            st.plotly_chart(fig_map_bed)
+            # st.plotly_chart(fig_map_bed)
 
     if st.checkbox('1.4 Tributary Map'):
         st.subheader("Tributary Map")
