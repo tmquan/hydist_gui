@@ -172,6 +172,10 @@ def write(session):
         dimy, dimx = map_topo.shape
         # Create a placeholder for magnitude
         mag = -1*np.ones((dimy, dimx))
+        # val = max(dimx-3, dimy-3)
+        # x, y = np.meshgrid(np.arange(0, (dimx-2)/val, 1/(dimx-3)), 
+        #                    np.arange(0, (dimy-2)/val, 1/(dimy-3)))
+
         fig_mag = px.imshow(mag, 
                             color_continuous_scale='Blues',
                             # color_continuous_midpoint=0.5,
@@ -195,7 +199,7 @@ def write(session):
             os.system(cmd_str)
             # val = os.popen(cmd_str).read()
             # ret = subprocess.check_output(cmd_str)
-            cmd_txt.text(cmd_str, "Done!")
+            cmd_txt.text(cmd_str+" Done!")
             
         def vis():
             vth_dir = os.path.join(core_folder, 'Outputs/cache/velocity/VTH/')
@@ -231,11 +235,13 @@ def write(session):
                                         range_color=(0, 1),
                                         origin='lower',
                                         width=500)
+                    
+                    # u = np.cos(x)*y + np.random.randn()
+                    # v = np.sin(x)*y + np.random.randn()
+                    # print(u.shape, v.shape, x.shape, y.shape)
+                    # fig_mag = ff.create_quiver(x, y, u, v)
                     fig_fix.plotly_chart(fig_mag)
-                    # mag = np.rot90(np.sqrt(u*u+v*v), 1)
-                    # tmp = px.imshow(mag, color_continuous_scale='Blues')
-                    # fig = st.plotly_chart(tmp)
-
+                    
 
                     # for i in range(len(u_files)):
                     #     u = np.load(u_files[i])
