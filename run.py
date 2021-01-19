@@ -4,7 +4,7 @@ import subprocess
 import time
 import streamlit as st
 from multiprocessing import Pool
-
+import datetime
 import pandas as pd
 import numpy as np
 import glob
@@ -143,16 +143,11 @@ def write(session):
     #dimx = 845
     #mag = -1*np.ones((dimy, dimx))
 
-    dat_topo_file = 'data/cache/bandodosau.txt'
-    if os.path.exists(dat_topo_file):
-        map_topo = parse_txt(dat_topo_file, filetype='matrix')
-        session.topoData = map_topo
-        # print(map_topo.shape)
-        dimy, dimx = map_topo.shape
-        mag = -1*np.ones((dimy, dimx))
+    
 
 
     if st.checkbox('Run simulation'):
+        
         st.sidebar.title("Controls")
         run_1 = st.sidebar.button("Start Run")
         run_2 = st.sidebar.button("Stop Run")
@@ -161,13 +156,30 @@ def write(session):
 
         state = ss.get(pid=None)
 
-        status_txt = st.empty()
-
+        
         home_folder = os.getenv("HOME")
         work_folder = os.path.join(home_folder, 'hydist_gui')
         core_folder = os.path.join(work_folder, 'core')
         outs_folder = os.path.join(core_folder, 'Outputs/cache')
+        temp_folder = os.path.join(core_folder, 'Outputs/samples')
 
+        ## Vis, check the size of depth map
+        dat_topo_file = os.path.join(core_folder, 'Inputs/cache/bandodosau.txt')
+        assert os.path.exists(dat_topo_file)
+        map_topo = parse_txt(dat_topo_file, filetype='matrix')
+        # session.topoData = map_topo
+        # print(map_topo.shape)
+        dimy, dimx = map_topo.shape
+        # Create a placeholder for magnitude
+        mag = -1*np.ones((dimy, dimx))
+        fig_mag = px.imshow(mag, 
+                            color_continuous_scale='Blues',
+                            # color_continuous_midpoint=0.5,
+                            range_color=(0, 1),
+                            origin='lower',
+                            width=500)
+        fig_fix = st.plotly_chart(fig_mag)
+        ##
         cmd_txt = st.empty()
        
         cmd_str = "python rep.py --hour=%d --sediment=%d --bed_change=%d --pickup_dirs=%s" \
@@ -176,22 +188,57 @@ def write(session):
                          int(bedchange), 
                          "Inputs/cache"
                          )
+        status_txt = st.empty()
+
         def run():
-            
-            
-            # cmd_txt.text(cmd_str)
-            # output = subprocess.check_output(cmd_str, shell=True, stderr=subprocess.STDOUT)
             print(cmd_str)
-            # os.system(cmd_str)
-            # status_txt.text(output)
-            # output = subprocess.check_output('ls', shell=True)
-            # print(output)
-            # output = os.system('ls')
-            # st.write(output)
             
+        def vis():
+            vth_dir = os.path.join(core_folder, 'Outputs/samples/velocity/VTH/')
+            # z_dir = 'result/velocity/Z/'
+
+            u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u_*.npy')))
+            v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v_*.npy')))
+
+            # latest_u_file = max(u_files, key=os.path.getctime)
+            # latest_v_file = max(v_files, key=os.path.getctime)
+            rand_int = np.random.randint(0, len(u_files))
+            latest_u_file = u_files[rand_int]
+            latest_v_file = v_files[rand_int]
+            status_txt.text(
+                [
+                    time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
+                    latest_u_file.split('/')[-1], 
+                    # time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
+                    latest_v_file.split('/')[-1], 
+                    # time.ctime(os.path.getctime(latest_v_file)), #.strftime("%Y-%m-%d %H:%M:%S")
+                ]
+            )
+
+            u = np.load(latest_u_file)
+            v = np.load(latest_v_file)
+            mag = np.sqrt(u*u+v*v)
+            fig_mag = px.imshow(mag.transpose(), 
+                                color_continuous_scale='Blues',
+                                # color_continuous_midpoint=0.5,
+                                range_color=(0, 1),
+                                origin='lower',
+                                width=500)
+            fig_fix.plotly_chart(fig_mag)
+            # mag = np.rot90(np.sqrt(u*u+v*v), 1)
+            # tmp = px.imshow(mag, color_continuous_scale='Blues')
+            # fig = st.plotly_chart(tmp)
+
+
+            # for i in range(len(u_files)):
+            #     u = np.load(u_files[i])
+            #     v = np.load(v_files[i])
+            #     st.write(u.shape)
+            #     mag = np.rot90(np.sqrt(u*u+v*v), 1)
+            #     fig = px.imshow(mag, color_continuous_scale='Blues')
+            #     fig = st.plotly_chart(fig)
 
         if run_1:
-            assert 'core' in core_folder
             os.chdir(core_folder)
             # os.system("rm -rfv %s" %(outs_folder))
 
@@ -201,7 +248,7 @@ def write(session):
             # st.write("Started process run with pid:", state.pid)
             status_txt.text("Started process run with pid: %d" % state.pid)
             cmd_txt.text(cmd_str)
-            
+
         if run_2:
             # status_txt.text("Stopped Running")
             p = psutil.Process(state.pid)
@@ -211,4 +258,11 @@ def write(session):
             state.pid = None
 
             os.chdir(work_folder)
+
+        if vis_1:
+            while True:
+                vis()
+                if vis_2:
+                    break
+                    #os.chdir(work_folder)
 
