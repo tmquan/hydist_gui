@@ -179,9 +179,9 @@ def write(session):
         def run():
             
             
-            cmd_txt.text(cmd_str)
+            # cmd_txt.text(cmd_str)
             # output = subprocess.check_output(cmd_str, shell=True, stderr=subprocess.STDOUT)
-            # print(output)
+            print(cmd_str)
             # os.system(cmd_str)
             # status_txt.text(output)
             # output = subprocess.check_output('ls', shell=True)
@@ -193,14 +193,15 @@ def write(session):
         if run_1:
             assert 'core' in core_folder
             os.chdir(core_folder)
-            os.system("rm -rfv %s" %(outs_folder))
+            # os.system("rm -rfv %s" %(outs_folder))
 
             p = multiprocessing.Process(target=run)
             p.start()
             state.pid = p.pid
             # st.write("Started process run with pid:", state.pid)
             status_txt.text("Started process run with pid: %d" % state.pid)
-
+            cmd_txt.text(cmd_str)
+            
         if run_2:
             # status_txt.text("Stopped Running")
             p = psutil.Process(state.pid)

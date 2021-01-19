@@ -22,7 +22,7 @@ def write(session):
             # uploaded.write('data/Input/my_file.txt')
             # st.write('You uploaded `%s`' % uploaded)
 
-            uploaded = natsorted(glob.glob('data\cache\*'))
+            uploaded = natsorted(glob.glob('data/cache/*'))
             session.listUploadedFiles = uploaded
             for f in uploaded:
                 st.write('You uploaded `%s`' % f)
