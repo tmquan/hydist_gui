@@ -1,5 +1,6 @@
 import os
-import multiprocessing
+import multiprocessing # Run and display at the same time
+import subprocess
 import time
 import streamlit as st
 from multiprocessing import Pool
@@ -16,6 +17,8 @@ import plotly.figure_factory as ff
 import plotly.graph_objects as go
 
 import SessionState as ss
+import psutil
+
 
 def command_service():
     name = multiprocessing.current_process().name
@@ -118,19 +121,19 @@ def write(session):
     bedchange = st.slider('bedchange', 1, 1000, 10)
     st.write('Bedchange starts from', bedchange)
     """
-    hours = st.text_input('Simulated hours : ', '500')
+    hours = st.text_input('Simulated hours : ', '10')
     if is_number(hours):
         st.write('*Total hours is *', hours, '*hrs*')
     else:
         st.write('*Not a number !!! try again !!*') 
 
-    sediment = st.text_input('Sediment starts from: ', '10')
+    sediment = st.text_input('Sediment starts from: ', '1')
     if is_number(sediment):
         st.write('*Sediment starts from *', sediment, '*hr*')
     else:
         st.write('*Not a number !!! try again !!*') 
 
-    bedchange = st.text_input('Bedchange starts from: ', '20')
+    bedchange = st.text_input('Bedchange starts from: ', '2')
     if is_number(bedchange):
         st.write('*Bedchange starts from *', bedchange, '*hr*')
     else:
@@ -144,56 +147,67 @@ def write(session):
     if os.path.exists(dat_topo_file):
         map_topo = parse_txt(dat_topo_file, filetype='matrix')
         session.topoData = map_topo
-        print(map_topo.shape)
+        # print(map_topo.shape)
         dimy, dimx = map_topo.shape
         mag = -1*np.ones((dimy, dimx))
 
-            # st.image(mag)
-            # st.image(mag)
+
     if st.checkbox('Run simulation'):
-        fig = px.imshow(mag, color_continuous_scale='Blues')
-        fig = st.plotly_chart(fig)
+        st.sidebar.title("Controls")
+        run_1 = st.sidebar.button("Start Run")
+        run_2 = st.sidebar.button("Stop Run")
+        vis_1 = st.sidebar.button("Start Display")
+        vis_2 = st.sidebar.button("Stop Display")
 
-        # service = multiprocessing.Process(name='command_service', target=command_service)
-        # service.start()
-        
-        status_text = st.empty()
-        for hour in range(500):
+        state = ss.get(pid=None)
+
+        status_txt = st.empty()
+
+        home_folder = os.getenv("HOME")
+        work_folder = os.path.join(home_folder, 'hydist_gui')
+        core_folder = os.path.join(work_folder, 'core')
+        outs_folder = os.path.join(core_folder, 'Outputs/cache')
+
+        cmd_txt = st.empty()
+       
+        cmd_str = "python rep.py --hour=%d --sediment=%d --bed_change=%d --pickup_dirs=%s" \
+                      % (int(hours), 
+                         int(sediment), 
+                         int(bedchange), 
+                         "Inputs/cache"
+                         )
+        def run():
             
-            # time.sleep(0.05)
-            vth_dir = 'core/Outputs/cache/velocity/VTH/'
-            # z_dir = 'result/velocity/Z/'
+            
+            cmd_txt.text(cmd_str)
+            # output = subprocess.check_output(cmd_str, shell=True, stderr=subprocess.STDOUT)
+            # print(output)
+            # os.system(cmd_str)
+            # status_txt.text(output)
+            # output = subprocess.check_output('ls', shell=True)
+            # print(output)
+            # output = os.system('ls')
+            # st.write(output)
+            
 
-            u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u_*.npy')))
-            v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v_*.npy')))
+        if run_1:
+            assert 'core' in core_folder
+            os.chdir(core_folder)
+            os.system("rm -rfv %s" %(outs_folder))
 
-            u = np.load(u_files[hour])
-            v = np.load(v_files[hour])
-            n, m = u.shape
-            x, y = np.mgrid[0:n, 0:m]
+            p = multiprocessing.Process(target=run)
+            p.start()
+            state.pid = p.pid
+            # st.write("Started process run with pid:", state.pid)
+            status_txt.text("Started process run with pid: %d" % state.pid)
 
-            print(u.shape, v.shape)
-            status_text.text("%i simulated hours complete %s, %s" % (hour, 
-                u_files[hour].split('/')[-1], 
-                v_files[hour].split('/')[-1],
-                ))
-            """
-            vth_files = natsorted(glob.glob(os.path.join(vth_dir, '*.data')))
-            # print(vth_files)
-            # z_files = natsorted(glob.glob(os.path.join(z_dir, '*.grd')))
+        if run_2:
+            # status_txt.text("Stopped Running")
+            p = psutil.Process(state.pid)
+            p.terminate()
+            # st.write("Stopped process run with pid:", state.pid)
+            status_txt.text("Stopped process run with pid: %d" % state.pid)
+            state.pid = None
 
-            vth_file = vth_files[hour]
-            status_text.text("%i simulated hours complete, %s" % (hour, vth_file))
-            # Read data from vth_file
-            vth_dat = parse_dat(vth_file)
-            # Take the magnitude
-            mag = vth_dat[:,3]
-            print(mag.shape)
-            mag = mag.reshape(dimy, dimx)+hour
- 
-            fig = px.imshow(mag, color_continuous_scale='Blues')
-            # fig.update_layout({"data": mag})
-            # fig.Image = mag
-            fig.plotly_chart(fig)
-            # st.image(mag)
-            """
+            os.chdir(work_folder)
+
