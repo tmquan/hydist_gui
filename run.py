@@ -191,69 +191,77 @@ def write(session):
         status_txt = st.empty()
 
         def run():
-            print(cmd_str)
+            cmd_txt.text(cmd_str)
+            os.system(cmd_str)
+            # val = os.popen(cmd_str).read()
+            # ret = subprocess.check_output(cmd_str)
+            cmd_txt.text(cmd_str, "Done!")
             
         def vis():
-            vth_dir = os.path.join(core_folder, 'Outputs/samples/velocity/VTH/')
-            # z_dir = 'result/velocity/Z/'
+            vth_dir = os.path.join(core_folder, 'Outputs/cache/velocity/VTH/')
+            
+            u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u_*.npy')))[1:]
+            v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v_*.npy')))[1:]
+            if len(u_files) < 1 or len(v_files) < 1:
+                pass
+            else:
+                latest_u_file = u_files[-1] #max(u_files, key=os.path.getctime)
+                latest_v_file = v_files[-1] #max(v_files, key=os.path.getctime)
+                # rand_int = np.random.randint(0, len(u_files))
+                # latest_u_file = u_files[rand_int]
+                # latest_v_file = v_files[rand_int]
+                str_hr = latest_u_file.split('/')[-1][2:-6] # u_3600.0.npy to 3600
+                status_txt.text(
+                    [
+                        time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
+                        "Hour ith: "+ str((int(str_hr)) / 3600),
+                        latest_u_file.split('/')[-1], 
+                        # time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
+                        latest_v_file.split('/')[-1], 
+                        # time.ctime(os.path.getctime(latest_v_file)), #.strftime("%Y-%m-%d %H:%M:%S")
+                    ]
+                )
+                try:
+                    u = np.load(latest_u_file, allow_pickle=True)
+                    v = np.load(latest_v_file, allow_pickle=True)
+                    mag = np.sqrt(u*u+v*v)
+                    fig_mag = px.imshow(mag.transpose(), 
+                                        color_continuous_scale='Blues',
+                                        # color_continuous_midpoint=0.5,
+                                        range_color=(0, 1),
+                                        origin='lower',
+                                        width=500)
+                    fig_fix.plotly_chart(fig_mag)
+                    # mag = np.rot90(np.sqrt(u*u+v*v), 1)
+                    # tmp = px.imshow(mag, color_continuous_scale='Blues')
+                    # fig = st.plotly_chart(tmp)
 
-            u_files = natsorted(glob.glob(os.path.join(vth_dir, 'u_*.npy')))
-            v_files = natsorted(glob.glob(os.path.join(vth_dir, 'v_*.npy')))
 
-            # latest_u_file = max(u_files, key=os.path.getctime)
-            # latest_v_file = max(v_files, key=os.path.getctime)
-            rand_int = np.random.randint(0, len(u_files))
-            latest_u_file = u_files[rand_int]
-            latest_v_file = v_files[rand_int]
-            status_txt.text(
-                [
-                    time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
-                    latest_u_file.split('/')[-1], 
-                    # time.ctime(os.path.getctime(latest_u_file)), #.strftime("%Y-%m-%d %H:%M:%S"),
-                    latest_v_file.split('/')[-1], 
-                    # time.ctime(os.path.getctime(latest_v_file)), #.strftime("%Y-%m-%d %H:%M:%S")
-                ]
-            )
+                    # for i in range(len(u_files)):
+                    #     u = np.load(u_files[i])
+                    #     v = np.load(v_files[i])
+                    #     st.write(u.shape)
+                    #     mag = np.rot90(np.sqrt(u*u+v*v), 1)
+                    #     fig = px.imshow(mag, color_continuous_scale='Blues')
+                    #     fig = st.plotly_chart(fig)
+                except ValueError:
+                    pass
 
-            u = np.load(latest_u_file)
-            v = np.load(latest_v_file)
-            mag = np.sqrt(u*u+v*v)
-            fig_mag = px.imshow(mag.transpose(), 
-                                color_continuous_scale='Blues',
-                                # color_continuous_midpoint=0.5,
-                                range_color=(0, 1),
-                                origin='lower',
-                                width=500)
-            fig_fix.plotly_chart(fig_mag)
-            # mag = np.rot90(np.sqrt(u*u+v*v), 1)
-            # tmp = px.imshow(mag, color_continuous_scale='Blues')
-            # fig = st.plotly_chart(tmp)
-
-
-            # for i in range(len(u_files)):
-            #     u = np.load(u_files[i])
-            #     v = np.load(v_files[i])
-            #     st.write(u.shape)
-            #     mag = np.rot90(np.sqrt(u*u+v*v), 1)
-            #     fig = px.imshow(mag, color_continuous_scale='Blues')
-            #     fig = st.plotly_chart(fig)
+                
 
         if run_1:
             os.chdir(core_folder)
-            # os.system("rm -rfv %s" %(outs_folder))
+            os.system("rm -rfv %s" %(outs_folder))
 
             p = multiprocessing.Process(target=run)
             p.start()
             state.pid = p.pid
-            # st.write("Started process run with pid:", state.pid)
             status_txt.text("Started process run with pid: %d" % state.pid)
             cmd_txt.text(cmd_str)
 
         if run_2:
-            # status_txt.text("Stopped Running")
             p = psutil.Process(state.pid)
             p.terminate()
-            # st.write("Stopped process run with pid:", state.pid)
             status_txt.text("Stopped process run with pid: %d" % state.pid)
             state.pid = None
 
