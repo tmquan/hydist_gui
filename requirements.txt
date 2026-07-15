@@ -91,7 +91,7 @@ simplegeneric==0.8.1
 singledispatch==3.4.0.3
 six==1.15.0
 statsmodels==0.11.0
-streamlit==0.55.2
+streamlit==1.54.0
 subprocess32==3.5.4
 terminado==0.8.3
 testpath==0.4.4
