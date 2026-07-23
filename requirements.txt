@@ -38,7 +38,7 @@ jmespath==0.10.0
 jsonschema==3.2.0
 jupyter-client==5.3.5
 jupyter-core==4.6.3
-jupyterlab==0.33.12
+jupyterlab==4.5.10
 jupyterlab-launcher==0.11.2
 kiwisolver==1.1.0
 Mako==1.1.4
